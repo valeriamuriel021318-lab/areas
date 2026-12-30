@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Áreas de cualquier figura — Con Vale Muriel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Patrick+Hand&family=Rubik+Bubbles&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1e1e24;
+      --cream-bg: #fcf4dc;
+      --cream-card: #fff8e7;
+      --grid-soft: rgba(224, 198, 148, 0.72);
+      --peach: #fca378;
+      --peach-deep: #f2845c;
+      --butter: #ffe58f;
+      --mint: #c9e29b;
+      --lavender: #d6c5eb;
+      --sky: #bdd7e7;
+      --blush: #f7b8c8;
+      --sage: #2d8a56;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      color: var(--ink);
+      background-color: #f4e7c5;
+      overflow-x: hidden;
+    }
+
+    /* Fondo crema cálido cuadriculado pastel (sin blanco puro) */
+    .notebook-bg {
+      background-color: var(--cream-bg);
+      background-image:
+        linear-gradient(to right, var(--grid-soft) 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, var(--grid-soft) 1.5px, transparent 1.5px);
+      background-size: 34px 34px;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+
+    .font-bubble {
+      font-family: 'Rubik Bubbles', 'Fredoka', cursive, sans-serif;
+    }
+
+    .font-cute {
+      font-family: 'Patrick Hand', cursive, sans-serif;
+    }
+
+    .doodle-card {
+      background: rgba(255, 249, 234, 0.96);
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 5px 0px rgba(30, 30, 36, 0.16);
+      border-radius: 24px;
+    }
+
+    .cute-panel {
+      background: #fffdf7;
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 5px 0px rgba(30, 30, 36, 0.13);
+      border-radius: 28px;
+    }
+
+    /* Marco tierno con borde punteado lila */
+    .kawaii-dashed-box {
+      background: #fffdf8;
+      border: 4px solid #ffe28a;
+      outline: 3px dashed #d6bce8;
+      outline-offset: -10px;
+      border-radius: 32px;
+      box-shadow: 0 8px 20px rgba(224, 185, 120, 0.2);
+    }
+
+    /* Tipografía tierna limpia, gruesa y con sombra suave estilo sticker */
+    .title-cute {
+      color: #fca378;
+      -webkit-text-stroke: 2px #e67e51;
+      paint-order: stroke fill;
+      text-shadow:
+        0 4px 0 #e67e51,
+        0 9px 22px rgba(30, 30, 36, 0.14);
+      letter-spacing: 0.01em;
+    }
+
+    .cover-creator-badge {
+      background: linear-gradient(135deg, #ffe58f 0%, #ffd269 100%);
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 4px 0 var(--ink), 0 10px 20px rgba(242, 132, 92, 0.22);
+      color: var(--ink);
+    }
+
+    .cover-title-halo {
+      background: radial-gradient(circle, rgba(255, 250, 232, 0.92) 0%, rgba(255, 248, 231, 0.68) 58%, rgba(252, 244, 220, 0) 80%);
+    }
+
+    .subtitle-cute {
+      background-color: #ffe58f;
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 4px 0px #1e1e24;
+      color: var(--ink);
+    }
+
+    .slide-enter {
+      animation: fadeSlide 0.28s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Contenedor que reserva el tamaño exacto escalado en proporción 16:9 */
+    .stage-viewport {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      flex-shrink: 0;
+    }
+
+    /* Lienzo fijo 16:9 (1280 x 720) que escala proporcionalmente en cualquier pantalla */
+    .slide-stage {
+      width: 1280px;
+      height: 720px;
+      aspect-ratio: 16 / 9;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: top left;
+      overflow: hidden;
+    }
+
+    /* Garantizar distribución panorámica 16:9 incluso en paneles de vista previa estrechos */
+    .slide-stage .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .slide-stage .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .slide-stage .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .slide-stage .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .slide-stage .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .slide-stage .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .slide-stage .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .slide-stage .lg\:col-span-5 { grid-column: span 5 / span 5; }
+    .slide-stage .lg\:col-span-6 { grid-column: span 6 / span 6; }
+    .slide-stage .lg\:col-span-7 { grid-column: span 7 / span 7; }
+    .slide-stage .md\:col-span-2 { grid-column: span 2 / span 2; }
+    .slide-stage .sm\:inline-block { display: inline-block; }
+    .slide-stage .lg\:text-5xl { font-size: 2.75rem; line-height: 1.1; }
+    .slide-stage .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .slide-stage .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .slide-stage .sm\:text-lg { font-size: 1.125rem; line-height: 1.65rem; }
+    .slide-stage .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+
+    /* Modo grabación limpia 16:9 */
+    body.recording-mode header,
+    body.recording-mode footer {
+      display: none !important;
+    }
+
+    body.recording-mode #touchZone {
+      padding: 8px !important;
+    }
+  </style>
+</head>
+<body class="notebook-bg h-screen overflow-hidden flex flex-col justify-between select-none sm:select-auto">
+
+  <!-- Barra superior de navegación de diapositivas -->
+  <header class="w-full bg-[#fcf4dc]/95 backdrop-blur border-b-2 border-[#1e1e24] px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 z-30 shrink-0">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#fca378] text-[#1e1e24] font-display font-bold border-2 border-[#1e1e24] text-sm">
+        ♥
+      </span>
+      <span class="font-display font-bold text-sm sm:text-base text-[#1e1e24] truncate">
+        Áreas de cualquier figura
+      </span>
+      <span class="px-2 py-0.5 rounded-full bg-[#c9e29b] border-2 border-[#1e1e24] font-display text-xs font-bold text-[#1e1e24]">
+        16:9
+      </span>
+    </div>
+
+    <!-- Selector rápido de diapositiva -->
+    <div class="flex items-center gap-1.5 sm:gap-2 font-cute">
+      <button
+        id="prevBtn"
+        type="button"
+        aria-label="Diapositiva anterior"
+        class="px-3 py-1 rounded-2xl bg-[#fff8e7] hover:bg-[#ffe58f] active:translate-y-0.5 text-[#1e1e24] font-bold text-base border-2 border-[#1e1e24] transition cursor-pointer"
+      >
+        ← Anterior
+      </button>
+
+      <div class="px-3 py-1 rounded-2xl bg-[#bdd7e7]/65 border-2 border-[#1e1e24] text-sm sm:text-base font-bold text-[#1e1e24]">
+        <span id="slideCounter">1 / 30</span>
+      </div>
+
+      <select
+        id="slideJump"
+        aria-label="Ir a diapositiva"
+        class="hidden md:block px-2.5 py-1 rounded-2xl bg-[#fff8e7] text-[#1e1e24] font-bold text-sm sm:text-base border-2 border-[#1e1e24] cursor-pointer"
+      ></select>
+
+      <button
+        id="nextBtn"
+        type="button"
+        aria-label="Siguiente diapositiva"
+        class="px-3 py-1 rounded-2xl bg-[#fca378] hover:bg-[#ffe58f] active:translate-y-0.5 text-[#1e1e24] font-bold text-base border-2 border-[#1e1e24] transition cursor-pointer"
+      >
+        Siguiente →
+      </button>
+
+      <button
+        id="recordModeBtn"
+        type="button"
+        title="Maximizar lienzo 16:9 para grabar"
+        class="px-3 py-1 rounded-2xl bg-[#d6c5eb] hover:bg-[#ffe58f] active:translate-y-0.5 text-[#1e1e24] font-bold text-sm sm:text-base border-2 border-[#1e1e24] transition cursor-pointer"
+      >
+        ⛶ Modo 16:9
+      </button>
+    </div>
+  </header>
+
+  <!-- Escenario principal centrado con relación exacta 16:9 -->
+  <main id="touchZone" class="flex-1 min-h-0 w-full flex items-center justify-center p-2 sm:p-4 overflow-hidden relative">
+    <button
+      id="exitRecordBtn"
+      type="button"
+      class="hidden fixed top-3 right-3 z-50 px-3 py-1 rounded-full bg-[#fff8e7]/90 hover:bg-[#ffe58f] text-[#1e1e24] font-cute font-bold text-sm border-2 border-[#1e1e24] shadow cursor-pointer opacity-40 hover:opacity-100 transition"
+    >
+      ✕ Salir (Esc)
+    </button>
+
+    <div id="stageViewport" class="stage-viewport">
+      <div id="slideContainer" class="slide-stage doodle-card notebook-bg px-10 py-7 flex flex-col justify-between">
+        <!-- El contenido de cada diapositiva se inyecta aquí -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Pie minimalista con atajos -->
+  <footer class="w-full bg-[#fcf4dc]/95 border-t border-[#e2cfa6] px-4 py-1.5 text-center text-sm text-slate-700 font-cute shrink-0">
+    Formato <strong>16:9</strong> · Usa las flechas <kbd class="px-1.5 py-0.5 bg-[#fff8e7] border border-slate-500 rounded font-bold">←</kbd> <kbd class="px-1.5 py-0.5 bg-[#fff8e7] border border-slate-500 rounded font-bold">→</kbd> o el botón <strong>Modo 16:9</strong> para grabar.
+  </footer>
+
+  <script>
+    /**
+     * Manchas pastel suaves en las 4 esquinas para las diapositivas internas
+     */
+    const PASTEL_BLOBS = `
+      <svg class="pointer-events-none absolute -top-10 -left-10 w-48 h-48 sm:w-64 sm:h-64 z-0 opacity-90" viewBox="0 0 200 200" aria-hidden="true">
+        <path fill="#b8d0df" d="M48,-68C62,-59,73,-44,79,-28C85,-12,86,6,80,22C74,38,61,52,46,62C31,72,14,78,-3,79C-20,80,-38,76,-52,66C-66,56,-76,40,-80,23C-84,6,-82,-12,-74,-28C-66,-44,-52,-58,-37,-67C-22,-76,-6,-80,10,-79C26,-78,34,-77,48,-68Z" transform="translate(90 90)" />
+      </svg>
+      <svg class="pointer-events-none absolute -top-10 -right-10 w-44 h-44 sm:w-56 sm:h-56 z-0 opacity-90" viewBox="0 0 200 200" aria-hidden="true">
+        <path fill="#ffe28a" d="M42,-60C55,-52,66,-41,72,-27C78,-13,79,4,74,19C69,34,58,47,45,56C32,65,16,70,0,71C-16,72,-33,69,-46,60C-59,51,-68,36,-73,20C-78,4,-79,-13,-73,-28C-67,-43,-54,-56,-40,-64C-26,-72,-11,-75,3,-74C17,-73,29,-68,42,-60Z" transform="translate(112 86)" />
+      </svg>
+      <svg class="pointer-events-none absolute -bottom-12 -left-10 w-44 h-44 sm:w-56 sm:h-56 z-0 opacity-90" viewBox="0 0 200 200" aria-hidden="true">
+        <path fill="#cde09b" d="M44,-62C58,-54,70,-42,76,-27C82,-12,82,6,76,22C70,38,58,52,44,61C30,70,13,74,-4,75C-21,76,-38,73,-52,63C-66,53,-77,37,-81,20C-85,3,-82,-15,-74,-30C-66,-45,-53,-57,-39,-65C-25,-73,-10,-77,4,-76C18,-75,30,-70,44,-62Z" transform="translate(86 118)" />
+      </svg>
+      <svg class="pointer-events-none absolute -bottom-10 -right-10 w-48 h-48 sm:w-64 sm:h-64 z-0 opacity-90" viewBox="0 0 200 200" aria-hidden="true">
+        <path fill="#dcc6e8" d="M46,-65C60,-57,71,-44,77,-29C83,-14,84,3,79,19C74,35,63,49,49,59C35,69,18,75,1,76C-16,77,-33,73,-47,64C-61,55,-72,41,-78,25C-84,9,-85,-9,-79,-25C-73,-41,-60,-55,-45,-63C-30,-71,-13,-73,3,-73C19,-73,32,-73,46,-65Z" transform="translate(114 114)" />
+      </svg>
+    `;
+
+    /**
+     * Ilustraciones tiernas estilo mochi (idénticas al diseño aprobado de la serie)
+     */
+    const CUTE_ART = {
+      coverBlobs: `
+        <svg class="pointer-events-none absolute -top-10 -left-10 w-56 h-56 sm:w-72 sm:h-72 z-0" viewBox="0 0 200 200" aria-hidden="true">
+          <path fill="#d8c3e8" d="M46.5,-66.8C60.7,-58.6,73,-46.3,79.5,-31.4C86,-16.5,86.7,1,81.4,16.7C76.1,32.4,64.8,46.3,51.2,56.8C37.6,67.3,21.7,74.4,4.9,76.4C-11.9,78.4,-29.6,75.3,-43.9,66.2C-58.2,57.1,-69.1,42,-74.8,25.1C-80.5,8.2,-81,-10.5,-74.4,-26.4C-67.8,-42.3,-54.1,-55.4,-39.1,-63.7C-24.1,-72,-7.8,-75.5,8.3,-75.6C24.4,-75.7,32.3,-75,46.5,-66.8Z" transform="translate(92 92)" />
+        </svg>
+        <svg class="pointer-events-none absolute -top-8 -right-8 w-44 h-44 sm:w-56 sm:h-56 z-0" viewBox="0 0 200 200" aria-hidden="true">
+          <path fill="#cde09b" d="M40.5,-58.7C53.2,-51.2,64.7,-41.2,71.2,-28.6C77.7,-16,79.2,-0.8,75.3,13.1C71.4,27,62.1,39.6,50.5,49.4C38.9,59.2,25,66.2,10.1,69.5C-4.8,72.8,-20.7,72.4,-34.6,66.1C-48.5,59.8,-60.4,47.6,-67.4,33.1C-74.4,18.6,-76.5,1.8,-72.5,-13.4C-68.5,-28.6,-58.4,-42.2,-45.8,-50C-33.2,-57.8,-18.1,-59.8,-2.4,-56.5C13.3,-53.2,27.8,-66.2,40.5,-58.7Z" transform="translate(112 84)" />
+        </svg>
+        <svg class="pointer-events-none absolute -bottom-10 -left-10 w-48 h-48 sm:w-64 sm:h-64 z-0" viewBox="0 0 200 200" aria-hidden="true">
+          <path fill="#ffe28a" d="M43.8,-61.4C57.5,-53.3,69.8,-42.2,76.1,-28.4C82.4,-14.6,82.7,1.9,77.6,16.8C72.5,31.7,62,45,49.2,54.8C36.4,64.6,21.3,70.9,5.5,72.6C-10.3,74.3,-26.8,71.4,-40.7,63.3C-54.6,55.2,-65.9,41.9,-72.1,26.5C-78.3,11.1,-79.4,-6.4,-73.7,-21.4C-68,-36.4,-55.5,-48.9,-41.4,-57.3C-27.3,-65.7,-11.6,-70,2.2,-73C16,-76,30.1,-69.5,43.8,-61.4Z" transform="translate(84 118)" />
+        </svg>
+        <svg class="pointer-events-none absolute -bottom-10 -right-10 w-56 h-56 sm:w-72 sm:h-72 z-0" viewBox="0 0 200 200" aria-hidden="true">
+          <path fill="#b8d0df" d="M46.2,-65.3C59.8,-57.4,70.7,-44.5,76.8,-29.6C82.9,-14.7,84.2,2.2,79.5,17.5C74.8,32.8,64.1,46.5,51,56.6C37.9,66.7,22.4,73.2,6.2,74.9C-10,76.6,-26.9,73.5,-41.2,65.3C-55.5,57.1,-67.2,43.8,-73.6,28.3C-80,12.8,-81.1,-4.9,-75.4,-20.2C-69.7,-35.5,-57.2,-48.4,-43.1,-56.5C-29,-64.6,-13.3,-67.9,1.6,-70.1C16.5,-72.3,32.6,-73.2,46.2,-65.3Z" transform="translate(115 115)" />
+        </svg>
+      `,
+
+      coverAlarmAndPad: `
+        <svg class="w-36 h-28 sm:w-52 sm:h-40 lg:w-60 lg:h-44 overflow-visible" viewBox="0 0 230 170" aria-hidden="true">
+          <g transform="translate(8, 20)">
+            <path d="M12,26 C4,14 16,4 28,12 L34,18 Z" fill="#f79c74" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M84,26 C92,14 80,4 68,12 L62,18 Z" fill="#f79c74" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <rect x="42" y="10" width="12" height="6" rx="3" fill="#f79c74" stroke="#1e1e24" stroke-width="2.4"/>
+            <path d="M24,92 L15,108 L29,98 Z" fill="#f79c74" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M72,92 L81,108 L67,98 Z" fill="#f79c74" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <circle cx="48" cy="58" r="40" fill="#f9d877" stroke="#1e1e24" stroke-width="2.8"/>
+            <circle cx="48" cy="58" r="31" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.4"/>
+            <line x1="48" y1="31" x2="48" y2="35" stroke="#1e1e24" stroke-width="2"/>
+            <line x1="48" y1="81" x2="48" y2="85" stroke="#1e1e24" stroke-width="2"/>
+            <line x1="21" y1="58" x2="25" y2="58" stroke="#1e1e24" stroke-width="2"/>
+            <line x1="71" y1="58" x2="75" y2="58" stroke="#1e1e24" stroke-width="2"/>
+            <line x1="48" y1="58" x2="51" y2="38" stroke="#f79c74" stroke-width="2.8" stroke-linecap="round"/>
+            <line x1="48" y1="58" x2="58" y2="69" stroke="#f79c74" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="48" cy="58" r="3" fill="#1e1e24"/>
+          </g>
+          <g transform="translate(114, 10)">
+            <polygon points="8,44 72,24 94,86 30,108" fill="#f79c74" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <polygon points="12,38 76,18 100,76 34,102" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <g transform="translate(56, 2) rotate(14)">
+              <rect x="0" y="0" width="17" height="78" rx="2" fill="#cde09b" stroke="#1e1e24" stroke-width="2.4"/>
+              <line x1="0" y1="12" x2="6" y2="12" stroke="#1e1e24" stroke-width="1.8"/>
+              <line x1="0" y1="22" x2="5" y2="22" stroke="#1e1e24" stroke-width="1.8"/>
+              <line x1="0" y1="32" x2="6" y2="32" stroke="#1e1e24" stroke-width="1.8"/>
+              <line x1="0" y1="42" x2="5" y2="42" stroke="#1e1e24" stroke-width="1.8"/>
+              <line x1="0" y1="52" x2="6" y2="52" stroke="#1e1e24" stroke-width="1.8"/>
+              <line x1="0" y1="62" x2="5" y2="62" stroke="#1e1e24" stroke-width="1.8"/>
+            </g>
+            <g transform="translate(46, 0) rotate(-8)">
+              <rect x="0" y="10" width="9" height="58" fill="#f9d877" stroke="#1e1e24" stroke-width="2.4"/>
+              <rect x="0" y="0" width="9" height="10" rx="2" fill="#f79c74" stroke="#1e1e24" stroke-width="2.4"/>
+              <polygon points="0,68 9,68 4.5,80" fill="#fce4b8" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+              <polygon points="3,76 6,76 4.5,80" fill="#1e1e24"/>
+            </g>
+          </g>
+        </svg>
+      `,
+
+      coverRocketPencilBuddy: `
+        <svg class="w-44 h-34 sm:w-60 sm:h-46 lg:w-68 lg:h-52 overflow-visible" viewBox="0 0 245 185" aria-hidden="true">
+          <polygon points="30,36 33,44 42,44 35,49 37,57 30,52 23,57 25,49 18,44 27,44" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="184,28 187,36 196,36 189,41 191,49 184,44 177,49 179,41 172,36 181,36" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="118,136 121,143 129,143 123,148 125,155 118,150 111,155 113,148 107,143 115,143" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="34,62 36,66 40,66 37,69 38,73 34,70 30,73 31,69 28,66 32,66" fill="#1e1e24"/>
+          <polygon points="188,58 190,62 194,62 191,65 192,69 188,66 184,69 185,65 182,62 186,62" fill="#1e1e24"/>
+          <path d="M188,118 L203,120 C206,110 218,110 221,118 C230,118 234,128 228,135 C231,143 221,150 213,145 C206,150 197,144 199,136 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="196" cy="108" r="3" fill="#ffffff" stroke="#1e1e24" stroke-width="2.2"/>
+          <circle cx="192" cy="146" r="3.5" fill="#ffffff" stroke="#1e1e24" stroke-width="2.2"/>
+          <circle cx="226" cy="153" r="3.5" fill="#ffffff" stroke="#1e1e24" stroke-width="2.2"/>
+          <g transform="translate(46, 86) rotate(13)">
+            <rect x="24" y="0" width="96" height="30" fill="#e6afc6" stroke="#1e1e24" stroke-width="2.6"/>
+            <line x1="24" y1="10" x2="120" y2="10" stroke="#d594b0" stroke-width="2"/>
+            <line x1="24" y1="20" x2="120" y2="20" stroke="#d594b0" stroke-width="2"/>
+            <rect x="120" y="0" width="16" height="30" fill="#cfd4d8" stroke="#1e1e24" stroke-width="2.6"/>
+            <line x1="128" y1="0" x2="128" y2="30" stroke="#1e1e24" stroke-width="2.2"/>
+            <path d="M136,0 L146,0 C153,0 156,6 156,15 C156,24 153,30 146,30 L136,30 Z" fill="#f3aac5" stroke="#1e1e24" stroke-width="2.6"/>
+            <polygon points="24,0 24,30 0,15" fill="#fde3a7" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <polygon points="8,10 8,20 0,15" fill="#1e1e24"/>
+          </g>
+          <g transform="translate(64, 12)">
+            <path d="M56,66 C74,64 88,74 88,88 C88,96 81,104 74,102 C69,101 69,92 71,86 L54,84 C49,90 41,90 40,83 C39,76 47,68 56,66 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <ellipse cx="46" cy="46" rx="38" ry="34" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6"/>
+            <path d="M36,76 C36,85 48,86 50,77" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6" stroke-linecap="round"/>
+            <g transform="translate(68, 15) rotate(22)">
+              <path d="M0,0 C-12,-10 -18,2 -6,9 Z" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M4,2 C16,-6 20,8 6,12 Z" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="2" cy="4" r="3.6" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.2"/>
+            </g>
+            <circle cx="32" cy="50" r="2.8" fill="#1e1e24"/>
+            <circle cx="56" cy="52" r="2.8" fill="#1e1e24"/>
+            <ellipse cx="24" cy="56" rx="5.5" ry="3.2" fill="#f6adc6"/>
+            <ellipse cx="64" cy="58" rx="5.5" ry="3.2" fill="#f6adc6"/>
+            <path d="M41,56 Q44,61 48,57" fill="none" stroke="#1e1e24" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+        </svg>
+      `,
+
+      coverProtractorBuddy: `
+        <svg class="w-40 h-38 sm:w-56 sm:h-52 lg:w-64 lg:h-56 overflow-visible" viewBox="0 0 220 200" aria-hidden="true">
+          <polygon points="22,110 26,118 35,118 28,124 30,133 22,127 14,133 16,124 9,118 18,118" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.3" stroke-linejoin="round"/>
+          <polygon points="164,160 168,168 177,168 170,174 172,183 164,177 156,183 158,174 151,168 160,168" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.3" stroke-linejoin="round"/>
+          <polygon points="154,68 157,74 163,74 158,78 160,84 154,80 148,84 150,78 145,74 151,74" fill="#1e1e24"/>
+          <polygon points="36,136 39,142 45,142 40,146 42,152 36,148 30,152 32,146 27,142 33,142" fill="#1e1e24"/>
+          <polygon points="152,136 155,142 161,142 156,146 158,152 152,148 146,152 148,146 143,142 149,142" fill="#1e1e24"/>
+          <g transform="translate(38, 14)">
+            <path d="M36,92 L34,154 C34,165 48,167 53,159 Q58,153 63,159 C68,167 82,165 82,154 L80,92 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <ellipse cx="58" cy="54" rx="45" ry="40" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6"/>
+            <g transform="translate(88, 20) rotate(28)">
+              <path d="M-2,0 C-16,-12 -22,4 -7,11 Z" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M4,2 C18,-8 23,8 7,13 Z" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="1" cy="4" r="4.2" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.4"/>
+            </g>
+            <circle cx="42" cy="61" r="3" fill="#1e1e24"/>
+            <circle cx="74" cy="61" r="3" fill="#1e1e24"/>
+            <ellipse cx="33" cy="68" rx="6" ry="3.4" fill="#f6adc6"/>
+            <ellipse cx="83" cy="68" rx="6" ry="3.4" fill="#f6adc6"/>
+            <path d="M54,68 Q58,74 62,68" fill="none" stroke="#1e1e24" stroke-width="2.5" stroke-linecap="round"/>
+            <g transform="translate(48, 122) rotate(36)">
+              <path d="M-38,12 A38,38 0 0,1 38,12 Z" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M-21,5 A21,21 0 0,1 21,5 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+              <line x1="-28" y1="12" x2="-28" y2="7" stroke="#1e1e24" stroke-width="2"/>
+              <line x1="-18" y1="12" x2="-18" y2="8" stroke="#1e1e24" stroke-width="2"/>
+              <line x1="-8" y1="12" x2="-8" y2="7" stroke="#1e1e24" stroke-width="2"/>
+              <line x1="2" y1="12" x2="2" y2="8" stroke="#1e1e24" stroke-width="2"/>
+              <line x1="12" y1="12" x2="12" y2="7" stroke="#1e1e24" stroke-width="2"/>
+              <line x1="22" y1="12" x2="22" y2="8" stroke="#1e1e24" stroke-width="2"/>
+            </g>
+            <ellipse cx="28" cy="116" rx="7.5" ry="6" transform="rotate(-15 28 116)" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6"/>
+            <ellipse cx="78" cy="122" rx="7.5" ry="6" transform="rotate(15 78 122)" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6"/>
+          </g>
+        </svg>
+      `,
+
+      coverDeskCaddyBooks: `
+        <svg class="w-44 h-36 sm:w-60 sm:h-48 lg:w-72 lg:h-56 overflow-visible" viewBox="0 0 250 195" aria-hidden="true">
+          <g transform="translate(94, 16) rotate(-6)">
+            <rect x="0" y="12" width="10" height="68" fill="#f9d877" stroke="#1e1e24" stroke-width="2.4"/>
+            <rect x="0" y="0" width="10" height="12" rx="3" fill="#cde09b" stroke="#1e1e24" stroke-width="2.4"/>
+            <line x1="0" y1="12" x2="10" y2="12" stroke="#1e1e24" stroke-width="2.4"/>
+          </g>
+          <g transform="translate(124, 6) rotate(7)">
+            <rect x="0" y="0" width="22" height="88" rx="2" fill="#f9d877" stroke="#1e1e24" stroke-width="2.4"/>
+            <line x1="0" y1="12" x2="7" y2="12" stroke="#1e1e24" stroke-width="1.8"/>
+            <line x1="0" y1="22" x2="5" y2="22" stroke="#1e1e24" stroke-width="1.8"/>
+            <line x1="0" y1="32" x2="7" y2="32" stroke="#1e1e24" stroke-width="1.8"/>
+            <line x1="0" y1="42" x2="5" y2="42" stroke="#1e1e24" stroke-width="1.8"/>
+            <line x1="0" y1="52" x2="7" y2="52" stroke="#1e1e24" stroke-width="1.8"/>
+            <line x1="0" y1="62" x2="5" y2="62" stroke="#1e1e24" stroke-width="1.8"/>
+          </g>
+          <g transform="translate(148, 16)">
+            <rect x="14" y="52" width="10" height="36" rx="3" transform="rotate(20 19 70)" fill="#f9d877" stroke="#1e1e24" stroke-width="2.4"/>
+            <circle cx="34" cy="34" r="27" fill="#dcc6e8" stroke="#1e1e24" stroke-width="2.4"/>
+            <circle cx="34" cy="34" r="22" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.2"/>
+          </g>
+          <path d="M84,78 L166,78 L164,122 C163,134 152,140 138,140 L112,140 C98,140 87,134 86,122 Z" fill="#dcc6e8" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+          <rect x="56" y="140" width="174" height="20" rx="3" fill="#f9d877" stroke="#1e1e24" stroke-width="2.6"/>
+          <rect x="74" y="147" width="156" height="7" rx="3" fill="#d9edf7" stroke="#1e1e24" stroke-width="2"/>
+          <rect x="38" y="160" width="192" height="28" rx="4" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.6"/>
+          <ellipse cx="82" cy="174" rx="22" ry="5.5" fill="#cde09b" stroke="#1e1e24" stroke-width="2"/>
+          <line x1="184" y1="160" x2="184" y2="188" stroke="#1e1e24" stroke-width="2.2"/>
+          <line x1="196" y1="160" x2="196" y2="188" stroke="#1e1e24" stroke-width="2.2"/>
+        </svg>
+      `,
+
+      cutePencilBuddy: `
+        <svg class="w-28 h-28 sm:w-34 sm:h-34 overflow-visible" viewBox="0 0 150 145" aria-hidden="true">
+          <polygon points="18,86 22,94 31,94 24,99 26,108 18,102 10,108 12,99 5,94 14,94" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="114,116 118,123 126,123 120,128 122,136 114,131 106,136 108,128 102,123 110,123" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="28,110 30,115 35,115 31,118 32,123 28,120 24,123 25,118 21,115 26,115" fill="#1e1e24"/>
+          <polygon points="130,108 132,113 137,113 133,116 134,121 130,118 126,121 127,116 123,113 128,113" fill="#1e1e24"/>
+          <path d="M52,86 L42,92 L50,102 L51,126 C51,135 61,137 66,130 Q74,124 82,130 C87,137 97,135 97,126 L98,102 L108,94 L96,86 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M70,18 C69,8 76,7 77,15 C81,7 88,11 82,19 C104,22 117,39 117,58 C117,80 98,95 74,95 C50,95 31,80 31,58 C31,39 47,22 70,18 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="58" cy="61" r="2.9" fill="#1e1e24"/>
+          <circle cx="90" cy="61" r="2.9" fill="#1e1e24"/>
+          <ellipse cx="49" cy="67" rx="5.5" ry="3.2" fill="#f6adc6"/>
+          <ellipse cx="99" cy="67" rx="5.5" ry="3.2" fill="#f6adc6"/>
+          <path d="M70,66 Q74,72 78,66" fill="none" stroke="#1e1e24" stroke-width="2.5" stroke-linecap="round"/>
+          <g transform="translate(20, 48) rotate(-24)">
+            <rect x="0" y="0" width="13" height="10" rx="5" fill="#f3aac5" stroke="#1e1e24" stroke-width="2.4"/>
+            <rect x="0" y="9" width="13" height="7" fill="#cfd4d8" stroke="#1e1e24" stroke-width="2.4"/>
+            <rect x="0" y="16" width="13" height="38" fill="#c9e2ec" stroke="#1e1e24" stroke-width="2.4"/>
+            <polygon points="0,54 13,54 6.5,67" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+            <polygon points="4.5,63 8.5,63 6.5,67" fill="#1e1e24"/>
+          </g>
+          <g transform="translate(116, 62) rotate(32)">
+            <rect x="0" y="0" width="24" height="12" rx="2" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.4"/>
+            <rect x="0" y="12" width="24" height="24" rx="2" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.4"/>
+          </g>
+        </svg>
+      `,
+
+      cuteOpenBookHeartsBuddy: `
+        <svg class="w-32 h-28 sm:w-38 sm:h-32 overflow-visible" viewBox="0 0 160 135" aria-hidden="true">
+          <path d="M22,52 C18,46 10,49 13,56 C15,60 22,64 22,64 C22,64 29,60 31,56 C34,49 26,46 22,52 Z" fill="#f49ac1" stroke="#1e1e24" stroke-width="2"/>
+          <path d="M126,34 C122,28 114,31 117,38 C119,42 126,46 126,46 C126,46 133,42 135,38 C138,31 130,28 126,34 Z" fill="#f49ac1" stroke="#1e1e24" stroke-width="2"/>
+          <path d="M72,14 C71,6 77,5 78,12 C81,5 87,8 83,15 C101,18 112,32 112,48 C112,66 96,78 76,78 C56,78 40,66 40,48 C40,32 53,18 72,14 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M98,66 C108,58 116,64 108,74" fill="#ffffff" stroke="#1e1e24" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="62" cy="50" r="2.7" fill="#1e1e24"/>
+          <circle cx="90" cy="50" r="2.7" fill="#1e1e24"/>
+          <ellipse cx="54" cy="55" rx="5" ry="2.9" fill="#f6adc6"/>
+          <ellipse cx="98" cy="55" rx="5" ry="2.9" fill="#f6adc6"/>
+          <path d="M73,54 Q76,59 79,54" fill="none" stroke="#1e1e24" stroke-width="2.3" stroke-linecap="round"/>
+          <polygon points="18,116 76,126 134,116 128,74 76,82 24,74" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M26,70 Q51,66 76,75 L76,120 Q51,111 22,113 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M126,70 Q101,66 76,75 L76,120 Q101,111 130,113 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+          <ellipse cx="52" cy="72" rx="6.5" ry="5" fill="#ffffff" stroke="#1e1e24" stroke-width="2.4"/>
+          <path d="M34,84 Q42,82 50,84 Q58,86 66,84" fill="none" stroke="#1e1e24" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M32,94 Q42,92 52,94 Q60,96 66,94" fill="none" stroke="#1e1e24" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M86,84 Q94,82 104,84 Q112,86 118,84" fill="none" stroke="#1e1e24" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M86,94 Q96,92 106,94 Q114,96 120,94" fill="none" stroke="#1e1e24" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      `,
+
+      cuteRulerBuddy: `
+        <svg class="w-28 h-28 sm:w-32 sm:h-32 overflow-visible" viewBox="0 0 140 135" aria-hidden="true">
+          <path d="M104,22 C100,16 92,19 95,26 C97,30 104,34 104,34 C104,34 111,30 113,26 C116,19 108,16 104,22 Z" fill="#f49ac1" stroke="#1e1e24" stroke-width="2"/>
+          <path d="M98,78 C114,78 116,104 100,106 Z" fill="#b8d8e8" stroke="#1e1e24" stroke-width="2.5"/>
+          <path d="M52,82 L50,118 C50,126 60,127 65,121 Q71,116 77,121 C82,127 92,126 92,118 L90,82 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M68,20 C67,11 73,10 74,17 C78,10 84,13 79,21 C99,24 111,39 111,56 C111,76 93,90 71,90 C49,90 31,76 31,56 C31,39 46,24 68,20 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="56" cy="59" r="2.8" fill="#1e1e24"/>
+          <circle cx="86" cy="59" r="2.8" fill="#1e1e24"/>
+          <ellipse cx="47" cy="65" rx="5.2" ry="3" fill="#f6adc6"/>
+          <ellipse cx="95" cy="65" rx="5.2" ry="3" fill="#f6adc6"/>
+          <path d="M68,64 Q71,69 75,64" fill="none" stroke="#1e1e24" stroke-width="2.4" stroke-linecap="round"/>
+          <g transform="translate(18, 62) rotate(-24)">
+            <rect x="0" y="0" width="15" height="54" rx="2" fill="#c9e2ec" stroke="#1e1e24" stroke-width="2.5"/>
+            <line x1="0" y1="9" x2="6" y2="9" stroke="#1e1e24" stroke-width="2"/>
+            <line x1="0" y1="18" x2="5" y2="18" stroke="#1e1e24" stroke-width="2"/>
+            <line x1="0" y1="27" x2="6" y2="27" stroke="#1e1e24" stroke-width="2"/>
+            <line x1="0" y1="36" x2="5" y2="36" stroke="#1e1e24" stroke-width="2"/>
+            <line x1="0" y1="45" x2="6" y2="45" stroke="#1e1e24" stroke-width="2"/>
+          </g>
+        </svg>
+      `,
+
+      pastelNotebook: `
+        <svg class="w-36 h-30 sm:w-44 sm:h-36 overflow-visible" viewBox="0 0 185 150" aria-hidden="true">
+          <polygon points="78,12 81,19 89,19 83,24 85,31 78,26 71,31 73,24 67,19 75,19" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="10,92 13,98 20,98 15,102 17,109 10,105 3,109 5,102 0,98 7,98" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="96,24 98,28 102,28 99,31 100,35 96,32 92,35 93,31 90,28 94,28" fill="#1e1e24"/>
+          <g transform="translate(92, 26)">
+            <path d="M0,16 L68,2 L76,8 L10,22 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+            <line x1="12" y1="17" x2="70" y2="5" stroke="#1e1e24" stroke-width="1.6"/>
+            <polygon points="0,16 10,22 10,114 0,106" fill="#f3cf68" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="10,22 78,10 80,104 10,114" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="24,32 64,26 65,52 25,58" fill="#ffffff" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+            <line x1="26" y1="86" x2="64" y2="81" stroke="#1e1e24" stroke-width="2" stroke-linecap="round"/>
+            <line x1="26" y1="92" x2="64" y2="87" stroke="#1e1e24" stroke-width="2" stroke-linecap="round"/>
+            <line x1="26" y1="98" x2="64" y2="93" stroke="#1e1e24" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(18, 30)">
+            <ellipse cx="44" cy="40" rx="40" ry="35" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6"/>
+            <g transform="translate(69, 12) rotate(28)">
+              <path d="M-2,0 C-15,-11 -20,4 -6,10 Z" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M4,2 C17,-7 21,7 6,12 Z" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="1" cy="4" r="3.8" fill="#f49ac1" stroke="#1e1e24" stroke-width="2.2"/>
+            </g>
+            <circle cx="30" cy="46" r="2.8" fill="#1e1e24"/>
+            <circle cx="58" cy="46" r="2.8" fill="#1e1e24"/>
+            <ellipse cx="22" cy="52" rx="5.5" ry="3.1" fill="#f6adc6"/>
+            <ellipse cx="66" cy="52" rx="5.5" ry="3.1" fill="#f6adc6"/>
+            <path d="M40,52 Q44,57 48,52" fill="none" stroke="#1e1e24" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="28" cy="106" rx="12" ry="6.5" fill="#ffffff" stroke="#1e1e24" stroke-width="2.5"/>
+            <ellipse cx="60" cy="106" rx="12" ry="6.5" fill="#ffffff" stroke="#1e1e24" stroke-width="2.5"/>
+            <path d="M14,68 Q29,68 44,77 L44,110 Q29,101 14,100 Z" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M74,68 Q59,68 44,77 L44,110 Q59,101 74,100 Z" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="41" y="76" width="6" height="34" rx="2" fill="#c3dfee" stroke="#1e1e24" stroke-width="2.2"/>
+            <circle cx="13" cy="80" r="6" fill="#ffffff" stroke="#1e1e24" stroke-width="2.5"/>
+            <circle cx="75" cy="80" r="6" fill="#ffffff" stroke="#1e1e24" stroke-width="2.5"/>
+          </g>
+        </svg>
+      `,
+
+      cuteCrayonNote: `
+        <svg class="w-32 h-26 sm:w-36 sm:h-30 overflow-visible" viewBox="0 0 150 120" aria-hidden="true">
+          <path d="M30,62 L126,62 L138,94 L122,110 L14,110 Z" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="122,110 128,94 138,94" fill="#2563eb" stroke="#1e1e24" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="52" y="93" width="66" height="3.5" rx="1.5" fill="#ffe28a" stroke="#1e1e24" stroke-width="1.4"/>
+          <g transform="translate(26, 14) rotate(-13)">
+            <rect x="0" y="0" width="18" height="7" rx="1.5" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2"/>
+            <rect x="0" y="7" width="18" height="58" fill="#f79c74" stroke="#1e1e24" stroke-width="2.2"/>
+            <line x1="0" y1="12" x2="18" y2="12" stroke="#1e1e24" stroke-width="1.6"/>
+            <line x1="0" y1="60" x2="18" y2="60" stroke="#1e1e24" stroke-width="1.6"/>
+            <rect x="5.5" y="17" width="7" height="38" rx="3.5" fill="#ffe28a" stroke="#1e1e24" stroke-width="1.8"/>
+            <rect x="0" y="65" width="18" height="6" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2"/>
+            <polygon points="3,71 15,71 11,83 7,83" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      `,
+
+      cuteGeometrySet: `
+        <svg class="w-32 h-26 sm:w-36 sm:h-30 overflow-visible" viewBox="0 0 150 120" aria-hidden="true">
+          <polygon points="10,28 134,34 86,98" fill="#cde09b" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="46,42 108,45 83,76" fill="#fcf4dc" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <line x1="24" y1="39" x2="28" y2="35" stroke="#1e1e24" stroke-width="1.6"/>
+          <line x1="34" y1="49" x2="38" y2="45" stroke="#1e1e24" stroke-width="1.6"/>
+          <line x1="44" y1="59" x2="48" y2="55" stroke="#1e1e24" stroke-width="1.6"/>
+          <line x1="54" y1="69" x2="58" y2="65" stroke="#1e1e24" stroke-width="1.6"/>
+          <line x1="64" y1="79" x2="68" y2="75" stroke="#1e1e24" stroke-width="1.6"/>
+          <g transform="translate(124, 6) rotate(38)">
+            <rect x="0" y="0" width="8" height="6" rx="2" fill="#d9edf7" stroke="#1e1e24" stroke-width="2"/>
+            <rect x="0" y="6" width="8" height="26" fill="#f79c74" stroke="#1e1e24" stroke-width="2.2"/>
+            <path d="M8,10 L13,10 L13,26" fill="none" stroke="#f79c74" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="0" y="32" width="8" height="28" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.2"/>
+            <polygon points="0,60 8,60 4,71" fill="#f79c74" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      `,
+
+      cuteCaddyBuddy: `
+        <svg class="w-32 h-28 sm:w-36 sm:h-32 overflow-visible" viewBox="0 0 155 135" aria-hidden="true">
+          <polygon points="16,78 19,84 26,84 21,88 23,95 16,91 9,95 11,88 6,84 13,84" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="136,86 139,92 146,92 141,96 143,103 136,99 129,103 131,96 126,92 133,92" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <g transform="translate(64, 18)">
+            <path d="M22,68 L22,98 C22,106 46,106 48,94 L50,68 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M40,12 C39,4 45,3 46,10 C50,3 56,6 51,13 C69,16 80,30 80,46 C80,64 64,77 44,77 C24,77 8,64 8,46 C8,30 21,16 40,12 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+            <circle cx="30" cy="48" r="2.8" fill="#1e1e24"/>
+            <circle cx="58" cy="48" r="2.8" fill="#1e1e24"/>
+            <ellipse cx="22" cy="54" rx="5.2" ry="3" fill="#f6adc6"/>
+            <ellipse cx="66" cy="54" rx="5.2" ry="3" fill="#f6adc6"/>
+            <path d="M40,53 Q44,58 48,53" fill="none" stroke="#1e1e24" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(26, 12)">
+            <g transform="rotate(-6 14 25)">
+              <polygon points="4,18 12,2 20,18" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+              <polygon points="9,8 12,2 15,8" fill="#1e1e24"/>
+              <rect x="4" y="18" width="16" height="32" fill="#c9e2ec" stroke="#1e1e24" stroke-width="2.4"/>
+            </g>
+            <g transform="translate(20, 0)">
+              <polygon points="4,18 12,2 20,18" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+              <polygon points="9,8 12,2 15,8" fill="#1e1e24"/>
+              <rect x="4" y="18" width="16" height="32" fill="#e6afc6" stroke="#1e1e24" stroke-width="2.4"/>
+            </g>
+            <g transform="translate(40, 0) rotate(6 12 25)">
+              <polygon points="4,18 12,2 20,18" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+              <polygon points="9,8 12,2 15,8" fill="#1e1e24"/>
+              <rect x="4" y="18" width="16" height="32" fill="#c9e2ec" stroke="#1e1e24" stroke-width="2.4"/>
+            </g>
+            <path d="M2,46 L62,46 L56,102 L8,102 Z" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+          </g>
+          <ellipse cx="86" cy="86" rx="8" ry="5.5" fill="#ffffff" stroke="#1e1e24" stroke-width="2.5"/>
+          <g transform="translate(14, 102) rotate(11)">
+            <rect x="0" y="0" width="10" height="18" rx="4" fill="#f3aac5" stroke="#1e1e24" stroke-width="2.4"/>
+            <rect x="10" y="0" width="10" height="18" fill="#cfd4d8" stroke="#1e1e24" stroke-width="2.4"/>
+            <rect x="20" y="0" width="52" height="18" fill="#e6afc6" stroke="#1e1e24" stroke-width="2.4"/>
+            <polygon points="72,0 72,18 86,9" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+            <polygon points="81,6 81,12 86,9" fill="#1e1e24"/>
+          </g>
+        </svg>
+      `,
+
+      cuteLaptopBuddy: `
+        <svg class="w-32 h-28 sm:w-36 sm:h-30 overflow-visible" viewBox="0 0 155 125" aria-hidden="true">
+          <polygon points="16,78 19,84 26,84 21,88 23,95 16,91 9,95 11,88 6,84 13,84" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="132,48 135,54 142,54 137,58 139,65 132,61 125,65 127,58 122,54 129,54" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          <line x1="8" y1="112" x2="146" y2="112" stroke="#1e1e24" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M70,16 C69,8 75,7 76,14 C80,7 86,10 81,17 C101,20 113,35 113,52 C113,71 95,84 73,84 C51,84 33,71 33,52 C33,35 48,20 70,16 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="58" cy="56" r="2.8" fill="#1e1e24"/>
+          <circle cx="88" cy="56" r="2.8" fill="#1e1e24"/>
+          <ellipse cx="49" cy="62" rx="5.2" ry="3" fill="#f6adc6"/>
+          <ellipse cx="97" cy="62" rx="5.2" ry="3" fill="#f6adc6"/>
+          <path d="M69,61 Q73,66 77,61" fill="none" stroke="#1e1e24" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="44" y="74" width="58" height="38" rx="4" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.5"/>
+          <circle cx="73" cy="93" r="5.5" fill="#9fb2bf"/>
+          <rect x="42" y="109" width="62" height="5" rx="2" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.2"/>
+          <path d="M22,114 C22,106 34,106 34,114 Z" fill="#d9edf7" stroke="#1e1e24" stroke-width="2.2"/>
+          <g transform="translate(114, 76)">
+            <polygon points="2,8 6,1 10,8" fill="#ffe28a" stroke="#1e1e24" stroke-width="2"/>
+            <rect x="2" y="8" width="8" height="12" fill="#c9e2ec" stroke="#1e1e24" stroke-width="2"/>
+            <polygon points="10,8 14,1 18,8" fill="#ffe28a" stroke="#1e1e24" stroke-width="2"/>
+            <rect x="10" y="8" width="8" height="12" fill="#e6afc6" stroke="#1e1e24" stroke-width="2"/>
+            <polygon points="18,8 22,1 26,8" fill="#ffe28a" stroke="#1e1e24" stroke-width="2"/>
+            <rect x="18" y="8" width="8" height="12" fill="#c9e2ec" stroke="#1e1e24" stroke-width="2"/>
+            <polygon points="0,18 28,18 25,38 3,38" fill="#ffe28a" stroke="#1e1e24" stroke-width="2.2" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      `
+    };
+
+    /**
+     * Portada con "Razona UdeA" y "Con Vale Muriel" exclusivamente en ella
+     */
+    function heroDesignBlock(mainTitle, subPillText, compact = false) {
+      if (compact) {
+        return `
+          <div class="relative z-10 flex items-center justify-center gap-3 py-1 text-center">
+            <span class="inline-block w-3 h-3 rounded-full bg-[#f7b8c8] border-2 border-[#1e1e24]"></span>
+            <h2 class="font-display text-4xl lg:text-5xl font-bold leading-tight title-cute">
+              ${mainTitle}
+            </h2>
+            <span class="inline-block w-3 h-3 rounded-full bg-[#c9e29b] border-2 border-[#1e1e24]"></span>
+          </div>
+        `;
+      }
+      return `
+        ${CUTE_ART.coverBlobs}
+        <div class="relative z-10 flex-1 w-full h-full flex items-center justify-center">
+          <div class="absolute top-1 left-2 transition-transform duration-300 hover:scale-105">
+            <div class="w-56 h-40 [&>svg]:w-full [&>svg]:h-full">${CUTE_ART.coverAlarmAndPad}</div>
+          </div>
+          <div class="absolute top-0 right-2 transition-transform duration-300 hover:scale-105">
+            <div class="w-64 h-48 [&>svg]:w-full [&>svg]:h-full">${CUTE_ART.coverRocketPencilBuddy}</div>
+          </div>
+          <div class="absolute -bottom-6 left-2 transition-transform duration-300 hover:scale-105">
+            <div class="w-60 h-52 [&>svg]:w-full [&>svg]:h-full">${CUTE_ART.coverProtractorBuddy}</div>
+          </div>
+          <div class="absolute -bottom-6 right-2 transition-transform duration-300 hover:scale-105">
+            <div class="w-68 h-52 [&>svg]:w-full [&>svg]:h-full">${CUTE_ART.coverDeskCaddyBooks}</div>
+          </div>
+
+          <div class="relative z-10 flex flex-col items-center text-center max-w-3xl mx-auto px-6 py-5 rounded-[40px] cover-title-halo">
+            <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#f7b8c8] border-2 border-[#1e1e24] font-cute text-lg font-bold text-[#1e1e24] mb-3 shadow-[2px_3px_0_#1e1e24]">
+              ✦ Razona UdeA ✦
+            </span>
+            <h1 class="font-display text-[4.8rem] font-bold leading-[1.03] title-cute mb-5">
+              Áreas de cualquier<br/>figura
+            </h1>
+            <div class="cover-creator-badge inline-flex items-center gap-2 px-7 py-2 rounded-full font-cute text-4xl font-bold">
+              <span>♡</span>
+              <span>${subPillText}</span>
+              <span>♡</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Auxiliares SVG geométricos de alta precisión para las láminas y los 10 ejercicios reales
+     */
+
+    // Lámina teoria_cuadritos.png: Rectángulo 4 × 3 = 12 cuadritos + Triángulo = mitad del rectángulo
+    function renderTeoriaCuadritosSVG() {
+      const s = 50, x0 = 42, y0 = 18;
+      let gridCells = "";
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 4; c++) {
+          gridCells += `<rect x="${x0 + c * s}" y="${y0 + r * s}" width="${s}" height="${s}" fill="#bdd7e7" stroke="#5b7a99" stroke-width="1.2"/>`;
+        }
+      }
+
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center w-full">
+          <!-- Dibujo 1: Rectángulo 4 x 3 -->
+          <div class="doodle-card p-5 bg-white flex flex-col items-center text-center gap-2">
+            <svg class="w-72 h-52 overflow-visible" viewBox="0 0 265 205" aria-hidden="true">
+              ${gridCells}
+              <rect x="${x0}" y="${y0}" width="${4 * s}" height="${3 * s}" fill="none" stroke="#1e3a5f" stroke-width="2.6"/>
+              <text x="18" y="${y0 + 1.5 * s + 5}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#1e3a5f">3</text>
+              <text x="${x0 + 2 * s}" y="${y0 + 3 * s + 26}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="700" fill="#1e3a5f">4</text>
+            </svg>
+            <p class="font-display text-xl font-bold text-[#1e3a5f]">Rectángulo: base × altura</p>
+            <p class="text-base font-bold text-slate-600">4 × 3 = 12 cuadritos (unidades²)</p>
+          </div>
+
+          <!-- Dibujo 2: Triángulo dentro del rectángulo -->
+          <div class="doodle-card p-5 bg-white flex flex-col items-center text-center gap-2">
+            <svg class="w-72 h-52 overflow-visible" viewBox="0 0 265 205" aria-hidden="true">
+              <rect x="28" y="18" width="210" height="150" fill="#ffffff" stroke="#1e3a5f" stroke-width="2.5"/>
+              <polygon points="28,168 96,18 238,168" fill="#f7cfa8" stroke="#1e3a5f" stroke-width="2.5" stroke-linejoin="round"/>
+              <line x1="96" y1="18" x2="96" y2="168" stroke="#d97724" stroke-width="2.2" stroke-dasharray="5,4"/>
+            </svg>
+            <p class="font-display text-xl font-bold text-[#1e3a5f]">Triángulo: la mitad del rectángulo</p>
+            <p class="font-display text-lg font-bold text-[#d97724]">base × altura / 2</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Lámina teoria_deslizar.png: Vértice deslizándose por una paralela + Escala Lado × 2 → área × 4
+    function renderTeoriaDeslizarSVG() {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center w-full">
+          <!-- Izquierda: tres triángulos con misma base y vértice sobre recta paralela -->
+          <div class="doodle-card p-5 bg-white flex flex-col items-center text-center gap-2">
+            <svg class="w-80 h-52 overflow-visible" viewBox="0 0 310 195" aria-hidden="true">
+              <!-- Línea paralela superior -->
+              <line x1="16" y1="26" x2="298" y2="26" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4,3"/>
+              <!-- Tres triángulos con base fija (36, 174) - (232, 174) -->
+              <polygon points="36,174 232,174 74,26" fill="#f7cfa8" fill-opacity="0.62" stroke="#1e3a5f" stroke-width="2" stroke-linejoin="round"/>
+              <polygon points="36,174 232,174 166,26" fill="#bdd7e7" fill-opacity="0.58" stroke="#1e3a5f" stroke-width="2" stroke-linejoin="round"/>
+              <polygon points="36,174 232,174 272,26" fill="#cbe8d6" fill-opacity="0.62" stroke="#1e3a5f" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="36" y1="174" x2="232" y2="174" stroke="#1e3a5f" stroke-width="3"/>
+            </svg>
+            <p class="font-display text-xl font-bold text-[#1e3a5f]">Desliza el vértice por una paralela</p>
+            <p class="text-base font-bold text-slate-600">los tres triángulos tienen la misma área</p>
+          </div>
+
+          <!-- Derecha: cuadrado de lado 1 vs cuadrado de lado 2 (4 cuadrados adentro) -->
+          <div class="doodle-card p-5 bg-white flex flex-col items-center text-center gap-2">
+            <svg class="w-80 h-52 overflow-visible" viewBox="0 0 310 195" aria-hidden="true">
+              <!-- Cuadrado pequeño 1x1 -->
+              <rect x="26" y="100" width="72" height="72" fill="#f7cfa8" stroke="#1e3a5f" stroke-width="2.5"/>
+              <!-- Cuadrado doble 2x2 -->
+              <rect x="142" y="28" width="144" height="144" fill="#bdd7e7" stroke="#1e3a5f" stroke-width="2.6"/>
+              <line x1="214" y1="28" x2="214" y2="172" stroke="#5b7a99" stroke-width="1.6"/>
+              <line x1="142" y1="100" x2="286" y2="100" stroke="#5b7a99" stroke-width="1.6"/>
+            </svg>
+            <p class="font-display text-xl font-bold text-[#1e3a5f]">Lado × 2 → área × 4</p>
+            <p class="text-base font-bold text-slate-600">las áreas crecen al cuadrado</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Lámina teoria_sumarrestar.png: Sombreada = grande - blanca | Dos figuras encimadas | Segmento circular
+    function renderTeoriaSumarRestarSVG() {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center w-full">
+          <!-- 1. Sombreada = grande - blanca -->
+          <div class="doodle-card p-4 bg-white flex flex-col items-center text-center gap-2">
+            <svg class="w-48 h-44 overflow-visible" viewBox="0 0 190 175" aria-hidden="true">
+              <rect x="22" y="14" width="146" height="146" fill="#7d848d" stroke="#1e3a5f" stroke-width="2.4"/>
+              <circle cx="95" cy="87" r="50" fill="#ffffff" stroke="#1e3a5f" stroke-width="2.3"/>
+            </svg>
+            <p class="font-display text-lg sm:text-xl font-bold text-[#1e3a5f]">3. RESTAR: grande − blanca</p>
+            <p class="text-sm sm:text-base font-bold text-slate-600">resta lo que no está sombreado</p>
+          </div>
+
+          <!-- 2. Dos figuras encimadas -->
+          <div class="doodle-card p-4 bg-white flex flex-col items-center text-center gap-2">
+            <svg class="w-48 h-44 overflow-visible" viewBox="0 0 200 175" aria-hidden="true">
+              <!-- Cuadrado B (durazno arriba-derecha) -->
+              <rect x="82" y="12" width="96" height="96" fill="#f7cfa8" stroke="#1e3a5f" stroke-width="2.2"/>
+              <!-- Cuadrado A (azul abajo-izquierda) -->
+              <rect x="24" y="68" width="96" height="96" fill="#bdd7e7" stroke="#1e3a5f" stroke-width="2.2"/>
+              <!-- Intersección morada -->
+              <rect x="82" y="68" width="38" height="40" fill="#b79cc9" stroke="#1e3a5f" stroke-width="2.2"/>
+            </svg>
+            <p class="font-display text-lg sm:text-xl font-bold text-[#1e3a5f]">Dos figuras encimadas</p>
+            <p class="text-sm sm:text-base font-bold text-slate-600">cubierta = A + B − común</p>
+          </div>
+
+          <!-- 3. Segmento circular y Comparar -->
+          <div class="doodle-card p-4 bg-white flex flex-col items-center text-center gap-2">
+            <svg class="w-48 h-44 overflow-visible" viewBox="0 0 190 175" aria-hidden="true">
+              <!-- Cuarto de círculo de centro (28, 154) y radio 134 -->
+              <path d="M 28,154 L 28,20 A 134,134 0 0,1 162,154 Z" fill="#bdd7e7" stroke="#1e3a5f" stroke-width="2.4"/>
+              <!-- Triángulo rectángulo interior -->
+              <polygon points="28,154 28,20 162,154" fill="#f7cfa8" stroke="#1e3a5f" stroke-width="2.3" stroke-linejoin="round"/>
+              <text x="68" y="118" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a5f">triángulo</text>
+              <text x="122" y="68" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a5f">segmento</text>
+            </svg>
+            <p class="font-display text-lg sm:text-xl font-bold text-[#1e3a5f]">Segmento circular</p>
+            <p class="text-sm sm:text-base font-bold text-slate-600">cuarto de círculo − triángulo</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Ejercicio 1: Un cuadrado ABCD dividido en 3 rectángulos de igual área (AP = 4 cm)
+    function renderTresRectangulosSVG(isSolution = false) {
+      // Cuadrado 186 × 186 (x0=42, y0=30). Franja izquierda ancho = 62 (1/3); derecha ancho = 124 dividida en 2 de alto 93
+      const x0 = 42, y0 = 30, s = 186;
+      const wLeft = 62, wRight = 124, hHalf = 93;
+
+      return `
+        <svg class="w-68 h-64 overflow-visible" viewBox="0 0 270 245" aria-hidden="true">
+          <!-- Franja izquierda -->
+          <rect x="${x0}" y="${y0}" width="${wLeft}" height="${s}" fill="${isSolution ? "#dcecf8" : "#ffffff"}" stroke="#1e3a5f" stroke-width="2.5"/>
+          <!-- Rectángulo superior derecho -->
+          <rect x="${x0 + wLeft}" y="${y0}" width="${wRight}" height="${hHalf}" fill="${isSolution ? "#fde6d2" : "#ffffff"}" stroke="#1e3a5f" stroke-width="2.5"/>
+          <!-- Rectángulo inferior derecho -->
+          <rect x="${x0 + wLeft}" y="${y0 + hHalf}" width="${wRight}" height="${hHalf}" fill="${isSolution ? "#cbe8d6" : "#ffffff"}" stroke="#1e3a5f" stroke-width="2.5"/>
+
+          <!-- Letras A, P, B, C, D y medida 4 -->
+          <text x="${x0 - 14}" y="${y0 - 8}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">A</text>
+          <text x="${x0 + wLeft / 2}" y="${y0 - 10}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15.5" font-weight="700" fill="#d97724">4</text>
+          <text x="${x0 + wLeft}" y="${y0 - 8}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">P</text>
+          <text x="${x0 + s + 10}" y="${y0 - 8}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">B</text>
+          <text x="${x0 + s + 10}" y="${y0 + s + 18}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">C</text>
+          <text x="${x0 - 14}" y="${y0 + s + 18}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">D</text>
+
+          ${isSolution ? `
+            <text x="${x0 + wLeft / 2}" y="${y0 + s / 2 + 6}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="17" font-weight="700" fill="#1e3a5f">1/3</text>
+            <text x="${x0 + wLeft + wRight / 2}" y="${y0 + hHalf / 2 + 6}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="17" font-weight="700" fill="#d97724">1/3</text>
+            <text x="${x0 + wLeft + wRight / 2}" y="${y0 + hHalf + hHalf / 2 + 6}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="17" font-weight="700" fill="#2d8a56">1/3</text>
+            <text x="${x0 + s / 2}" y="${y0 + s + 22}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15.5" font-weight="700" fill="#2d8a56">lado = 3 × 4 = 12</text>
+          ` : ""}
+        </svg>
+      `;
+    }
+
+    // Ejercicio 2: Los segmentos paralelos BC y MN en el cuadrado ABCD (B arriba-izq, C arriba-der, A abajo-izq, D abajo-der)
+    function renderParalelosMNSVG(isSolution = false) {
+      const x0 = 44, y0 = 26, s = 188;
+      const yMN = y0 + 64; // Franja superior alto 64, franja inferior alto 124
+      const xO = x0 + 122; // Punto de cruce sobre MN
+
+      return `
+        <svg class="w-72 h-64 overflow-visible" viewBox="0 0 276 242" aria-hidden="true">
+          ${isSolution ? `
+            <!-- Franja superior en azul muy suave y franja inferior en crema suave -->
+            <rect x="${x0}" y="${y0}" width="${s}" height="${yMN - y0}" fill="#eef6fc"/>
+            <rect x="${x0}" y="${yMN}" width="${s}" height="${y0 + s - yMN}" fill="#fffbeb"/>
+          ` : `
+            <rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="#ffffff"/>
+          `}
+
+          <!-- Tres triángulos sombreados: BMO, CNO y AOD -->
+          <polygon points="${x0},${y0} ${x0},${yMN} ${xO},${yMN}" fill="${isSolution ? "#9bc2e8" : "#7c838d"}" stroke="#1e3a5f" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="${x0 + s},${y0} ${x0 + s},${yMN} ${xO},${yMN}" fill="${isSolution ? "#9bc2e8" : "#7c838d"}" stroke="#1e3a5f" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="${x0},${y0 + s} ${x0 + s},${y0 + s} ${xO},${yMN}" fill="${isSolution ? "#f7cfa8" : "#7c838d"}" stroke="#1e3a5f" stroke-width="2.2" stroke-linejoin="round"/>
+
+          <!-- Contorno del cuadrado y segmento MN -->
+          <rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="none" stroke="#1e3a5f" stroke-width="2.6"/>
+          <line x1="${x0}" y1="${yMN}" x2="${x0 + s}" y2="${yMN}" stroke="#1e3a5f" stroke-width="2.3"/>
+
+          ${isSolution ? `
+            <!-- Alturas punteadas de ambas franjas -->
+            <line x1="${xO}" y1="${yMN}" x2="${xO}" y2="${y0 + s}" stroke="#d97724" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="${x0 + s / 2}" y="${y0 + 26}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13.5" font-weight="700" fill="#1e3a5f">mitad de arriba</text>
+            <text x="${xO + 6}" y="${yMN + 84}" font-family="Fredoka, sans-serif" font-size="13.5" font-weight="700" fill="#d97724">mitad de abajo</text>
+          ` : ""}
+
+          <!-- Letras B, C, M, N, A, D -->
+          <text x="${x0 - 15}" y="${y0 - 6}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">B</text>
+          <text x="${x0 + s + 8}" y="${y0 - 6}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">C</text>
+          <text x="${x0 - 20}" y="${yMN + 5}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">M</text>
+          <text x="${x0 + s + 10}" y="${yMN + 5}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">N</text>
+          <text x="${x0 - 15}" y="${y0 + s + 18}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">A</text>
+          <text x="${x0 + s + 8}" y="${y0 + s + 18}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">D</text>
+        </svg>
+      `;
+    }
+
+    // Ejercicio 3: La región EBFX en el cuadrado ABCD de centro X y área 64 cm² (lado 8)
+    function renderRegionEBFXSVG(isSolution = false) {
+      // Escala: 1 cm = 23 px -> lado 8 = 184 px (x0=42, y0=28). AE = 2 (46 px), BF = 2 (46 px), centro X = (134, 120)
+      const x0 = 42, y0 = 28, s = 184;
+      const ex = x0 + 46; // 88
+      const fy = y0 + 46; // 74
+      const xx = x0 + s / 2; // 134
+      const xy = y0 + s / 2; // 120
+      const bx = x0 + s, by = y0;
+
+      return `
+        <svg class="w-68 h-64 overflow-visible" viewBox="0 0 270 242" aria-hidden="true">
+          <rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="#ffffff" stroke="#1e3a5f" stroke-width="2.6"/>
+
+          ${isSolution ? `
+            <!-- Triángulo XEB (celeste) + Triángulo XBF (durazno) partidos por XB -->
+            <polygon points="${xx},${xy} ${ex},${y0} ${bx},${by}" fill="#bdd7e7" stroke="#1e3a5f" stroke-width="2.4" stroke-linejoin="round"/>
+            <polygon points="${xx},${xy} ${bx},${by} ${bx},${fy}" fill="#f7cfa8" stroke="#1e3a5f" stroke-width="2.4" stroke-linejoin="round"/>
+
+            <!-- Alturas punteadas desde X hacia AB y BC (ambas miden 4) -->
+            <line x1="${xx}" y1="${xy}" x2="${xx}" y2="${y0}" stroke="#d97724" stroke-width="2.2" stroke-dasharray="4,3"/>
+            <line x1="${xx}" y1="${xy}" x2="${bx}" y2="${xy}" stroke="#d97724" stroke-width="2.2" stroke-dasharray="4,3"/>
+            <text x="${xx - 14}" y="${(xy + y0) / 2 + 5}" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#d97724">4</text>
+            <text x="${(xx + bx) / 2}" y="${xy + 17}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#d97724">4</text>
+
+            <!-- Medidas EB = 6 y BF = 2 -->
+            <text x="${(ex + bx) / 2}" y="${y0 - 9}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15.5" font-weight="700" fill="#1e3a5f">6</text>
+            <text x="${bx + 12}" y="${(y0 + fy) / 2 + 5}" font-family="Fredoka, sans-serif" font-size="15.5" font-weight="700" fill="#1e3a5f">2</text>
+          ` : `
+            <polygon points="${xx},${xy} ${ex},${y0} ${bx},${by} ${bx},${fy}" fill="#7c838d" stroke="#1e3a5f" stroke-width="2.4" stroke-linejoin="round"/>
+          `}
+
+          <circle cx="${xx}" cy="${xy}" r="3.5" fill="#1e3a5f"/>
+
+          <!-- Letras A, E, B, F, C, D, X -->
+          <text x="${x0 - 15}" y="${y0 - 6}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">A</text>
+          <text x="${ex}" y="${y0 - 8}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">E</text>
+          <text x="${bx + 8}" y="${y0 - 6}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">B</text>
+          <text x="${bx + 10}" y="${fy + 6}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">F</text>
+          <text x="${bx + 8}" y="${y0 + s + 18}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">C</text>
+          <text x="${x0 - 15}" y="${y0 + s + 18}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">D</text>
+          <text x="${xx}" y="${xy + 19}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#1e3a5f">X</text>
+        </svg>
+      `;
+    }
+
+    // Ejercicio 4: Dos cuadrados de lados 6 y 4 que se traslapan
+    function renderTraslapeCuadradosSVG(isSolution = false) {
+      // Escala: 1 unidad = 25 px -> cuadrado izq de lado 6 = 150 px (x: 34..184, y: 30..180)
+      // Cuadrado der de lado 4 = 100 px rotado 45° (semidiagonal = 70.7 px). Vértice izq en V_L = (166.3, 105), entra 17.7 px (= 25/√2, hipotenusa 1 unidad!)
+      const xL = 34, yT = 30, s6 = 150, xR = 184;
+      const hd = 70.7;
+      const vx = xR - 17.7; // 166.3
+      const vy = 105;
+      const cx2 = vx + hd; // 237
+      const top2 = [cx2, vy - hd];
+      const right2 = [vx + 2 * hd, vy];
+      const bot2 = [cx2, vy + hd];
+      // Cruces con x = 184: dy = 184 - 166.3 = 17.7 -> (184, 87.3) y (184, 122.7)
+
+      return `
+        <svg class="w-84 h-60 overflow-visible" viewBox="0 0 326 215" aria-hidden="true">
+          <!-- Cuadrado grande (lado 6) -->
+          <rect x="${xL}" y="${yT}" width="${s6}" height="${s6}" fill="${isSolution ? "#bdd7e7" : "#ffffff"}" stroke="#1e3a5f" stroke-width="2.5"/>
+
+          <!-- Cuadrado pequeño rotado 45° (lado 4) -->
+          <polygon points="${vx.toFixed(1)},${vy} ${top2[0].toFixed(1)},${top2[1].toFixed(1)} ${right2[0].toFixed(1)},${right2[1].toFixed(1)} ${bot2[0].toFixed(1)},${bot2[1].toFixed(1)}"
+                   fill="${isSolution ? "#f7cfa8" : "none"}" stroke="#1e3a5f" stroke-width="2.5" stroke-linejoin="round"/>
+
+          ${isSolution ? `
+            <!-- Región común X en morado pastel -->
+            <polygon points="${vx.toFixed(1)},${vy} ${xR},87.3 ${xR},122.7" fill="#c3a6d8" stroke="#1e3a5f" stroke-width="2.3" stroke-linejoin="round"/>
+            <text x="${xL + 70}" y="${vy + 6}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="17" font-weight="700" fill="#1e3a5f">36 − X</text>
+            <text x="${cx2 + 6}" y="${vy + 6}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="17" font-weight="700" fill="#d97724">16 − X</text>
+          ` : ""}
+
+          <!-- Etiquetas 6, 4 y los "1" -->
+          <text x="16" y="${vy + 5}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15.5" font-weight="700" fill="#1e3a5f">6</text>
+          <text x="282" y="62" font-family="Fredoka, sans-serif" font-size="15.5" font-weight="700" fill="#1e3a5f">4</text>
+          <text x="171" y="88" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a5f">1</text>
+          <text x="171" y="131" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a5f">1</text>
+        </svg>
+      `;
+    }
+
+    // Ejercicio 5: Dos cuadrados superpuestos ABCD y EFGH de lado 2 cm (E en el centro de ABCD)
+    function renderSuperpuestosSVG(isSolution = false) {
+      // Centro E = (135, 78); lado s = 104 -> A=(83,26), B=(187,26), C=(187,130), D=(83,130)
+      // s / √2 = 73.54 -> F = (135 + 73.54, 78 + 73.54) = (208.5, 151.5), H = (61.5, 151.5), G = (135, 78 + 147.08) = (135, 225.1)
+      const ex = 135, ey = 78, hs = 52;
+      const ax = ex - hs, ay = ey - hs;
+      const bx = ex + hs, by = ey - hs;
+      const cx = ex + hs, cy = ey + hs;
+      const dx = ex - hs, dy = ey + hs;
+      const d = 104 / Math.SQRT2; // 73.54
+      const fx = ex + d, fy = ey + d;
+      const hx = ex - d, hy = ey + d;
+      const gx = ex, gy = ey + 2 * d;
+
+      return `
+        <svg class="w-68 h-64 overflow-visible" viewBox="0 0 270 250" aria-hidden="true">
+          <!-- Cuadrado ABCD -->
+          <rect x="${ax}" y="${ay}" width="104" height="104" fill="${isSolution ? "#bdd7e7" : "#b5bcc6"}" stroke="#1e3a5f" stroke-width="2.4"/>
+
+          <!-- Cuadrado EFGH -->
+          <polygon points="${ex},${ey} ${fx.toFixed(1)},${fy.toFixed(1)} ${gx},${gy.toFixed(1)} ${hx.toFixed(1)},${hy.toFixed(1)}"
+                   fill="${isSolution ? "#f7cfa8" : "#b5bcc6"}" stroke="#1e3a5f" stroke-width="2.4" stroke-linejoin="round"/>
+
+          ${isSolution ? `
+            <!-- Triángulo común DEC en morado pastel (1/4 del cuadrado = 1) -->
+            <polygon points="${dx},${dy} ${ex},${ey} ${cx},${cy}" fill="#c3a6d8" stroke="#1e3a5f" stroke-width="2.4" stroke-linejoin="round"/>
+          ` : ""}
+
+          <!-- Diagonales AC y BD y segmento DC -->
+          <line x1="${ax}" y1="${ay}" x2="${cx}" y2="${cy}" stroke="#1e3a5f" stroke-width="1.8"/>
+          <line x1="${bx}" y1="${by}" x2="${dx}" y2="${dy}" stroke="#1e3a5f" stroke-width="1.8"/>
+          <rect x="${ax}" y="${ay}" width="104" height="104" fill="none" stroke="#1e3a5f" stroke-width="2.4"/>
+
+          <!-- Letras A, B, C, D, E, F, G, H -->
+          <text x="${ax - 15}" y="${ay - 5}" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="#1e3a5f">A</text>
+          <text x="${bx + 6}" y="${by - 5}" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="#1e3a5f">B</text>
+          <text x="${cx + 9}" y="${cy - 2}" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="#1e3a5f">C</text>
+          <text x="${dx - 17}" y="${dy - 2}" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="#1e3a5f">D</text>
+          <text x="${ex}" y="${ey + 20}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="#1e3a5f">E</text>
+          <text x="${(fx + 8).toFixed(1)}" y="${(fy + 5).toFixed(1)}" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="#1e3a5f">F</text>
+          <text x="${gx}" y="${(gy + 18).toFixed(1)}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="#1e3a5f">G</text>
+          <text x="${(hx - 18).toFixed(1)}" y="${(hy + 5).toFixed(1)}" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="#1e3a5f">H</text>
+        </svg>
+      `;
+    }
+
+    // Ejercicio 6: Cuadrilátero APMD contra triángulo PBC en cuadrado ABCD de lado 1 (B arriba-izq, C arriba-der, D abajo-der, A abajo-izq)
+    function renderCuadrilateroContraTrianguloSVG(isSolution = false) {
+      // Cuadrado 186 × 186: B=(42, 26), C=(228, 26), D=(228, 212), A=(42, 212)
+      // M punto medio de DC = (228, 119)
+      // AC va de (42, 212) a (228, 26): x - 42 = 212 - y => x + y = 254
+      // BM va de (42, 26) a (228, 119): y - 26 = 0.5*(x - 42)
+      // Intersección P: a 2/3 del camino de B a M -> px = 42 + (2/3)*186 = 166, py = 26 + (2/3)*93 = 88
+      const bx = 42, by = 26, s = 186;
+      const cx = bx + s, cy = by;
+      const dx = bx + s, dy = by + s;
+      const ax = bx, ay = by + s;
+      const mx = dx, my = by + s / 2; // (228, 119)
+      const px = 166, py = 88;
+
+      return `
+        <svg class="w-68 h-64 overflow-visible" viewBox="0 0 272 242" aria-hidden="true">
+          <rect x="${bx}" y="${by}" width="${s}" height="${s}" fill="#ffffff" stroke="#1e3a5f" stroke-width="2.6"/>
+
+          ${isSolution ? `
+            <!-- Triángulo PBC en durazno, cuadrilátero APMD en celeste y pedazo común PMC en morado -->
+            <polygon points="${bx},${by} ${cx},${cy} ${px},${py}" fill="#f7cfa8" stroke="none"/>
+            <polygon points="${ax},${ay} ${px},${py} ${mx},${my} ${dx},${dy}" fill="#bdd7e7" stroke="none"/>
+            <polygon points="${px},${py} ${cx},${cy} ${mx},${my}" fill="#c3a6d8" stroke="none"/>
+          ` : ""}
+
+          <!-- Diagonal AC y segmento BM -->
+          <line x1="${ax}" y1="${ay}" x2="${cx}" y2="${cy}" stroke="#1e3a5f" stroke-width="2.3"/>
+          <line x1="${bx}" y1="${by}" x2="${mx}" y2="${my}" stroke="#1e3a5f" stroke-width="2.2" ${isSolution ? "" : 'stroke-dasharray="5,3"'}/>
+          <rect x="${bx}" y="${by}" width="${s}" height="${s}" fill="none" stroke="#1e3a5f" stroke-width="2.6"/>
+
+          <!-- Letras B, C, M, D, A, P -->
+          <text x="${bx - 15}" y="${by - 6}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">B</text>
+          <text x="${cx + 8}" y="${cy - 6}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">C</text>
+          <text x="${mx + 10}" y="${my + 5}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">M</text>
+          <text x="${dx + 8}" y="${dy + 18}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">D</text>
+          <text x="${ax - 15}" y="${ay + 18}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">A</text>
+          <text x="${px - 4}" y="${py - 11}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">P</text>
+        </svg>
+      `;
+    }
+
+    // Ejercicio 7: Dos cuartos de circunferencia inscritos en cuadrado ABCD de lado 2 cm (la hoja o lente)
+    function renderLenteCuartosSVG(isSolution = false) {
+      // A=(42, 26), B=(226, 26), C=(226, 210), D=(42, 210), lado R = 184
+      // Arco con centro C(226, 210) desde D(42, 210) hasta B(226, 26): sweep=1 (curva arriba-izquierda)
+      // Arco con centro A(42, 26) desde B(226, 26) hasta D(42, 210): sweep=1 (curva abajo-derecha)
+      const x0 = 42, y0 = 26, s = 184;
+      const x1 = x0 + s, y1 = y0 + s;
+
+      return `
+        <svg class="w-68 h-64 overflow-visible" viewBox="0 0 270 240" aria-hidden="true">
+          <rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="#ffffff" stroke="#1e3a5f" stroke-width="2.5"/>
+
+          <!-- Diagonales del cuadrado -->
+          <line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#1e3a5f" stroke-width="1.6"/>
+
+          <!-- Lente sombreada entre D y B -->
+          <path d="M ${x0},${y1} A ${s},${s} 0 0,1 ${x1},${y0} A ${s},${s} 0 0,1 ${x0},${y1} Z"
+                fill="${isSolution ? "#f7cfa8" : "#7c838d"}" stroke="#1e3a5f" stroke-width="2.4"/>
+
+          <!-- Diagonal BD que parte la lente en dos mitades -->
+          <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y0}" stroke="${isSolution ? "#d97724" : "#1e3a5f"}" stroke-width="${isSolution ? 3.2 : 1.8}"/>
+
+          ${isSolution ? `
+            <!-- Resaltar el cuarto de círculo con centro en A en contorno naranja -->
+            <path d="M ${x0},${y0} L ${x1},${y0} A ${s},${s} 0 0,1 ${x0},${y1} Z" fill="none" stroke="#d97724" stroke-width="3.6" stroke-linejoin="round"/>
+          ` : ""}
+
+          <!-- Letras A, B, C, D -->
+          <text x="${x0 - 15}" y="${y0 - 6}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">A</text>
+          <text x="${x1 + 8}" y="${y0 - 6}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">B</text>
+          <text x="${x1 + 8}" y="${y1 + 18}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">C</text>
+          <text x="${x0 - 15}" y="${y1 + 18}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">D</text>
+        </svg>
+      `;
+    }
+
+    // Refuerzo 8: Dos triángulos equiláteros ABC y DEF dentro de un rectángulo (rombo central)
+    function renderRomboEquilaterosSVG(isSolution = false) {
+      // Ancho AB = 208 px -> altura equilátero h = 208 * √3 / 2 = 180.1 px
+      // E=(32, 26), C=(136, 26), F=(240, 26), A=(32, 206.1), D=(136, 206.1), B=(240, 206.1)
+      // Cruces laterales a media altura yMid = 116.05: xLeft = 32 + 52 = 84, xRight = 240 - 52 = 188
+      const xL = 32, xM = 136, xR = 240;
+      const yT = 26, yM = 116.1, yB = 206.1;
+
+      return `
+        <svg class="w-72 h-64 overflow-visible" viewBox="0 0 272 238" aria-hidden="true">
+          <rect x="${xL}" y="${yT}" width="${xR - xL}" height="${(yB - yT).toFixed(1)}" fill="#ffffff" stroke="#1e3a5f" stroke-width="2.5"/>
+
+          <!-- Rombo intersección -->
+          <polygon points="${xM},${yT} 188,${yM} ${xM},${yB} 84,${yM}"
+                   fill="${isSolution ? "#f7cfa8" : "#7c838d"}" stroke="#1e3a5f" stroke-width="2.4" stroke-linejoin="round"/>
+
+          <!-- Triángulos equiláteros ABC y DEF -->
+          <polygon points="${xL},${yB} ${xR},${yB} ${xM},${yT}" fill="none" stroke="#1e3a5f" stroke-width="2"/>
+          <polygon points="${xL},${yT} ${xR},${yT} ${xM},${yB}" fill="none" stroke="#1e3a5f" stroke-width="2"/>
+
+          ${isSolution ? `
+            <!-- Línea media horizontal mostrando que la diagonal menor del rombo es 1/2 del ancho -->
+            <line x1="${xL}" y1="${yM}" x2="${xR}" y2="${yM}" stroke="#d97724" stroke-width="2.4" stroke-dasharray="5,3"/>
+          ` : ""}
+
+          <!-- Letras E, C, F arriba y A, D, B abajo -->
+          <text x="${xL - 14}" y="${yT - 6}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">E</text>
+          <text x="${xM}" y="${yT - 8}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">C</text>
+          <text x="${xR + 7}" y="${yT - 6}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">F</text>
+          <text x="${xL - 14}" y="${yB + 18}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">A</text>
+          <text x="${xM}" y="${yB + 19}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">D</text>
+          <text x="${xR + 7}" y="${yB + 18}" font-family="Fredoka, sans-serif" font-size="14.5" font-weight="700" fill="#1e3a5f">B</text>
+        </svg>
+      `;
+    }
+
+    // Refuerzo 9: La vaca y la cuerda (círculo de radio 2 m vs círculo concéntrico de radio 3 m)
+    function renderVacaCuerdaSVG(isSolution = false) {
+      const cx = 135, cy = 122, r2 = 66, r3 = 99;
+      return `
+        <svg class="w-68 h-64 overflow-visible" viewBox="0 0 270 244" aria-hidden="true">
+          <!-- Círculo exterior de radio 3 m -->
+          <circle cx="${cx}" cy="${cy}" r="${r3}" fill="${isSolution ? "#f7cfa8" : "#eef6eb"}" stroke="#1e3a5f" stroke-width="2.5" stroke-dasharray="6,4"/>
+          <!-- Círculo interior de radio 2 m -->
+          <circle cx="${cx}" cy="${cy}" r="${r2}" fill="#cbe8d6" stroke="#1e3a5f" stroke-width="2.5"/>
+
+          <!-- Radio horizontal 2 m -->
+          <line x1="${cx}" y1="${cy}" x2="${cx + r2}" y2="${cy}" stroke="#1e3a5f" stroke-width="2.6"/>
+          <text x="${cx + 34}" y="${cy - 8}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15.5" font-weight="700" fill="#1e3a5f">2 m</text>
+
+          <!-- Radio vertical hacia abajo 3 m -->
+          <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy + r3}" stroke="#d97724" stroke-width="2.8"/>
+          <text x="${cx + 22}" y="${cy + 82}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15.5" font-weight="700" fill="#d97724">3 m</text>
+
+          ${!isSolution ? `
+            <text x="${cx - 26}" y="${cy - 22}" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#2d8a56">8 h</text>
+          ` : ""}
+
+          <!-- Estaca central -->
+          <circle cx="${cx}" cy="${cy}" r="5.5" fill="#1e3a5f"/>
+        </svg>
+      `;
+    }
+
+    // Refuerzo 10: La flor de 4 semicírculos dentro de un cuadrado de lado 1
+    function renderFlorSemicirculosSVG(isSolution = false) {
+      // Cuadrado de 188 × 188: x0=41, y0=26, mitad r = 94 -> centro O=(135, 120)
+      const x0 = 41, y0 = 26, s = 188, r = 94;
+      const x1 = x0 + s, y1 = y0 + s;
+      const ox = x0 + r, oy = y0 + r;
+      const patId = "hatchFlorEnun";
+      const petalFill = isSolution ? "#f7cfa8" : `url(#${patId})`;
+
+      // Los 4 pétalos exactos (intersección de semicírculos vecinos)
+      const pTL = `M ${ox},${oy} A ${r},${r} 0 0,1 ${x0},${y0} A ${r},${r} 0 0,1 ${ox},${oy} Z`;
+      const pTR = `M ${ox},${oy} A ${r},${r} 0 0,1 ${x1},${y0} A ${r},${r} 0 0,1 ${ox},${oy} Z`;
+      const pBR = `M ${ox},${oy} A ${r},${r} 0 0,1 ${x1},${y1} A ${r},${r} 0 0,1 ${ox},${oy} Z`;
+      const pBL = `M ${ox},${oy} A ${r},${r} 0 0,1 ${x0},${y1} A ${r},${r} 0 0,1 ${ox},${oy} Z`;
+
+      return `
+        <svg class="w-68 h-64 overflow-visible" viewBox="0 0 270 240" aria-hidden="true">
+          ${!isSolution ? `
+            <defs>
+              <pattern id="${patId}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="7" height="7" fill="#ffffff"/>
+                <line x1="0" y1="0" x2="0" y2="7" stroke="#1e3a5f" stroke-width="2.1"/>
+              </pattern>
+            </defs>
+          ` : ""}
+
+          <rect x="${x0}" y="${y0}" width="${s}" height="${s}" fill="#ffffff" stroke="#1e3a5f" stroke-width="2.5"/>
+
+          <path d="${pTL}" fill="${petalFill}" stroke="#1e3a5f" stroke-width="2.2"/>
+          <path d="${pTR}" fill="${petalFill}" stroke="#1e3a5f" stroke-width="2.2"/>
+          <path d="${pBR}" fill="${petalFill}" stroke="#1e3a5f" stroke-width="2.2"/>
+          <path d="${pBL}" fill="${petalFill}" stroke="#1e3a5f" stroke-width="2.2"/>
+        </svg>
+      `;
+    }
+
+    /**
+     * Definición completa de las 30 diapositivas de Áreas de cualquier figura (sin fuentes en los ejercicios y sin guiones)
+     */
+    const slides = [
+      // 0: Portada principal
+      {
+        label: "Portada",
+        render: () => `
+          ${heroDesignBlock("Áreas de cualquier figura", "Con Vale Muriel", false)}
+        `
+      },
+
+      // 1: Escena 1 - Gancho (la baldosa con una figura rara sombreada) + 3 objetivos
+      {
+        label: "1. La baldosa rara y objetivos",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col justify-between gap-4">
+            ${heroDesignBlock("Áreas de cualquier figura", "", true)}
+
+            <div class="kawaii-dashed-box p-4 sm:p-5 max-w-4xl mx-auto w-full flex flex-wrap items-center justify-center gap-6">
+              <!-- Baldosa decorativa con figura curva sombreada -->
+              <svg class="w-28 h-28 shrink-0 overflow-visible" viewBox="0 0 120 120" aria-hidden="true">
+                <rect x="12" y="12" width="96" height="96" rx="8" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6"/>
+                <path d="M 60,12 A 48,48 0 0,0 108,60 A 48,48 0 0,0 60,108 A 48,48 0 0,0 12,60 A 48,48 0 0,0 60,12 Z"
+                      fill="#fca378" stroke="#1e1e24" stroke-width="2.4" stroke-linejoin="round"/>
+                <circle cx="60" cy="60" r="14" fill="#ffe58f" stroke="#1e1e24" stroke-width="2.2"/>
+              </svg>
+              <div class="text-center sm:text-left">
+                <p class="font-display text-2xl sm:text-3xl font-bold text-[#e5865a]">
+                  ¿Qué parte está pintada?
+                </p>
+                <p class="text-lg sm:text-xl font-bold text-[#1e1e24] mt-1">
+                  El secreto: casi nunca se calcula la figura rara de frente... ¡se parte, se mueve o se resta!
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-base sm:text-lg">
+              <div class="doodle-card p-4 bg-white flex items-start gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#f7b8c8] text-[#1e1e24] font-display font-bold flex items-center justify-center shrink-0 border-2 border-[#1e1e24]">01.</span>
+                <p class="font-bold text-[#1e1e24] leading-snug">Entender el área como cuántos cuadritos de 1 × 1 caben adentro</p>
+              </div>
+              <div class="doodle-card p-4 bg-white flex items-start gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#c9e29b] text-[#1e1e24] font-display font-bold flex items-center justify-center shrink-0 border-2 border-[#1e1e24]">02.</span>
+                <p class="font-bold text-[#1e1e24] leading-snug">Dominar las fórmulas básicas, sobre todo la del triángulo (mitad del rectángulo)</p>
+              </div>
+              <div class="doodle-card p-4 bg-white flex items-start gap-3">
+                <span class="w-9 h-9 rounded-full bg-[#bdd7e7] text-[#1e1e24] font-display font-bold flex items-center justify-center shrink-0 border-2 border-[#1e1e24]">03.</span>
+                <p class="font-bold text-[#1e1e24] leading-snug">Usar cuatro estrategias de examen: partir, mover, restar y comparar</p>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-end -mb-2">
+              ${CUTE_ART.cuteOpenBookHeartsBuddy}
+              ${CUTE_ART.cutePencilBuddy}
+            </div>
+          </div>
+        `
+      },
+
+      // 2: Escena 2 - ¿Qué es el área? (teoria_cuadritos.png)
+      {
+        label: "2. Área: cuántos cuadritos caben",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col justify-between gap-3">
+            ${heroDesignBlock("Área: cuántos cuadritos caben", "", true)}
+
+            <div class="my-auto">
+              ${renderTeoriaCuadritosSVG()}
+            </div>
+
+            <div class="px-6 py-1.5 rounded-full bg-[#ffe58f] border-2 border-[#1e1e24] text-center font-bold text-base sm:text-lg text-[#1e1e24] max-w-3xl mx-auto">
+              El área se mide en <strong>cm², m²</strong> · La mayoría de las figuras se pueden partir en triángulos.
+            </div>
+          </div>
+        `
+      },
+
+      // 3: Escena 3 - Fórmulas básicas
+      {
+        label: "3. Fórmulas básicas de área",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col justify-between gap-3">
+            ${heroDesignBlock("Fórmulas básicas", "", true)}
+
+            <table class="w-full text-left border-collapse doodle-card bg-white overflow-hidden my-auto">
+              <thead>
+                <tr class="bg-[#ffe58f] text-[#1e1e24] text-base sm:text-lg font-display">
+                  <th class="py-2.5 px-4 border-b-2 border-[#1e1e24]">Figura</th>
+                  <th class="py-2.5 px-4 border-b-2 border-[#1e1e24] border-r-2">Área</th>
+                  <th class="py-2.5 px-4 border-b-2 border-[#1e1e24]">Figura</th>
+                  <th class="py-2.5 px-4 border-b-2 border-[#1e1e24]">Área</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y-2 divide-[#f0e8d5] text-base sm:text-lg font-bold">
+                <tr>
+                  <td class="py-2.5 px-4">Rectángulo</td>
+                  <td class="py-2.5 px-4 font-display text-[#d97724] border-r-2 border-[#f0e8d5]">base × altura</td>
+                  <td class="py-2.5 px-4">Trapecio</td>
+                  <td class="py-2.5 px-4 font-display text-[#1e3a5f]">(B + b) × h / 2</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4">Cuadrado</td>
+                  <td class="py-2.5 px-4 font-display text-[#d97724] border-r-2 border-[#f0e8d5]">lado² &nbsp;(o diagonal² / 2)</td>
+                  <td class="py-2.5 px-4">Rombo</td>
+                  <td class="py-2.5 px-4 font-display text-[#1e3a5f]">D × d / 2</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4">Triángulo</td>
+                  <td class="py-2.5 px-4 font-display text-[#2d8a56] border-r-2 border-[#f0e8d5]">base × altura / 2</td>
+                  <td class="py-2.5 px-4">Círculo</td>
+                  <td class="py-2.5 px-4 font-display text-[#1e3a5f]">π r²</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4">Paralelogramo</td>
+                  <td class="py-2.5 px-4 font-display text-[#d97724] border-r-2 border-[#f0e8d5]">base × altura</td>
+                  <td class="py-2.5 px-4">Cuarto de círculo</td>
+                  <td class="py-2.5 px-4 font-display text-[#1e3a5f]">π r² / 4</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="flex justify-between items-end -mb-2">
+              ${CUTE_ART.cuteRulerBuddy}
+              ${CUTE_ART.cuteGeometrySet}
+            </div>
+          </div>
+        `
+      },
+
+      // 4: Escena 4 - Misma base y misma altura → misma área (teoria_deslizar.png)
+      {
+        label: "4. Misma base y altura · Escala",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col justify-between gap-4">
+            ${heroDesignBlock("Misma base y misma altura → misma área", "", true)}
+
+            <div class="my-auto">
+              ${renderTeoriaDeslizarSVG()}
+            </div>
+          </div>
+        `
+      },
+
+      // 5: Escena 5 (Parte 1) - Estrategias 1. PARTIR y 2. MOVER
+      {
+        label: "5. Estrategias: 1. Partir y 2. Mover",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col justify-between gap-4">
+            ${heroDesignBlock("Cuatro estrategias para cualquier figura", "", true)}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto">
+              <!-- Estrategia 1: PARTIR -->
+              <div class="doodle-card p-5 bg-white flex flex-col items-center justify-between text-center gap-2">
+                <span class="px-5 py-1 rounded-full bg-[#f7b8c8] border-2 border-[#1e1e24] font-display text-xl font-bold">
+                  1. PARTIR
+                </span>
+                <svg class="w-64 h-44 overflow-visible" viewBox="0 0 240 165" aria-hidden="true">
+                  <rect x="38" y="16" width="136" height="136" fill="#ffffff" stroke="#1e3a5f" stroke-width="2.4"/>
+                  <polygon points="106,84 74,16 174,16" fill="#bdd7e7" stroke="#1e3a5f" stroke-width="2.2" stroke-linejoin="round"/>
+                  <polygon points="106,84 174,16 174,64" fill="#f7cfa8" stroke="#1e3a5f" stroke-width="2.2" stroke-linejoin="round"/>
+                  <line x1="106" y1="84" x2="174" y2="16" stroke="#d97724" stroke-width="3" stroke-dasharray="5,3"/>
+                  <circle cx="106" cy="84" r="3.8" fill="#1e3a5f"/>
+                </svg>
+                <p class="text-base sm:text-lg font-bold text-slate-700">
+                  Divide la figura rara en <strong>triángulos y rectángulos</strong> conocidos (desde el centro o un vértice) y suma.
+                </p>
+              </div>
+
+              <!-- Estrategia 2: MOVER -->
+              <div class="doodle-card p-5 bg-white flex flex-col items-center justify-between text-center gap-2">
+                <span class="px-5 py-1 rounded-full bg-[#c9e29b] border-2 border-[#1e1e24] font-display text-xl font-bold">
+                  2. MOVER
+                </span>
+                <svg class="w-68 h-44 overflow-visible" viewBox="0 0 265 165" aria-hidden="true">
+                  <!-- Paralelogramo original: triángulo izquierdo que se traslada a la derecha -->
+                  <polygon points="24,136 62,32 62,136" fill="#f7cfa8" stroke="#d97724" stroke-width="2.2" stroke-dasharray="4,3"/>
+                  <rect x="62" y="32" width="126" height="104" fill="#bdd7e7" stroke="#1e3a5f" stroke-width="2.4"/>
+                  <polygon points="188,136 188,32 226,32" fill="#f7cfa8" stroke="#2d8a56" stroke-width="2.4" stroke-linejoin="round"/>
+                  <!-- Flecha curva de traslado -->
+                  <path d="M 46,84 Q 135,4 202,60" fill="none" stroke="#d97724" stroke-width="2.4" stroke-dasharray="4,3"/>
+                  <polygon points="205,63 196,60 202,54" fill="#d97724"/>
+                </svg>
+                <p class="text-base sm:text-lg font-bold text-slate-700">
+                  Traslada o gira un pedazo para <strong>completar una figura fácil</strong>. ¡Al mover, el área no cambia!
+                </p>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-end -mb-2">
+              ${CUTE_ART.cuteCaddyBuddy}
+              ${CUTE_ART.cuteLaptopBuddy}
+            </div>
+          </div>
+        `
+      },
+
+      // 6: Escena 5 (Parte 2) - Sumar y restar áreas (teoria_sumarrestar.png: 3. RESTAR y 4. COMPARAR)
+      {
+        label: "6. Estrategias: 3. Restar y 4. Comparar",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col justify-between gap-3">
+            ${heroDesignBlock("Sumar, restar y comparar áreas", "", true)}
+
+            <div class="my-auto">
+              ${renderTeoriaSumarRestarSVG()}
+            </div>
+
+            <div class="px-6 py-2 rounded-full bg-[#eef7ff] border-2 border-[#1e1e24] text-center font-bold text-base sm:text-lg text-[#1e3a5f] max-w-4xl mx-auto">
+              <strong class="font-display text-[#2d8a56]">4. COMPARAR:</strong> si piden una fracción, porcentaje o diferencia, mira qué parte del total ocupa cada pedazo.
+            </div>
+          </div>
+        `
+      },
+
+      // 7: Escena 6 (Parte 1) - Método de 4 preguntas para áreas sombreadas
+      {
+        label: "7. Método para áreas sombreadas",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col justify-between gap-4">
+            ${heroDesignBlock("Método para cualquier área sombreada", "", true)}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto w-full my-auto text-base sm:text-lg">
+              <div class="doodle-card p-5 bg-white flex items-start gap-4">
+                <span class="px-3.5 py-1.5 rounded-2xl bg-[#f7b8c8] border-2 border-[#1e1e24] font-display text-xl font-bold shrink-0">1. MIRA</span>
+                <p class="font-bold text-[#1e1e24]">¿La figura sombreada ya es conocida (triángulo, rombo, trapecio)? Si sí, busca su base y su altura.</p>
+              </div>
+
+              <div class="doodle-card p-5 bg-white flex items-start gap-4">
+                <span class="px-3.5 py-1.5 rounded-2xl bg-[#ffe58f] border-2 border-[#1e1e24] font-display text-xl font-bold shrink-0">2. ¿PARTIR?</span>
+                <p class="font-bold text-[#1e1e24]">Si no es conocida, ¿con un corte desde un vértice o el centro queda partida en triángulos fáciles?</p>
+              </div>
+
+              <div class="doodle-card p-5 bg-white flex items-start gap-4">
+                <span class="px-3.5 py-1.5 rounded-2xl bg-[#c9e29b] border-2 border-[#1e1e24] font-display text-xl font-bold shrink-0">3. ¿MOVER?</span>
+                <p class="font-bold text-[#1e1e24]">¿Algún pedazo sombreado encaja exactamente en un hueco blanco para armar medio cuadrado o un sector?</p>
+              </div>
+
+              <div class="doodle-card p-5 bg-white flex items-start gap-4">
+                <span class="px-3.5 py-1.5 rounded-2xl bg-[#bdd7e7] border-2 border-[#1e1e24] font-display text-xl font-bold shrink-0">4. ¿RESTAR?</span>
+                <p class="font-bold text-[#1e1e24]">¿Es más fácil calcular lo blanco y hacer <strong>grande − blanca</strong>? Si piden fracción, ¡usa partes sin medidas!</p>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-end -mb-2">
+              ${CUTE_ART.cuteOpenBookHeartsBuddy}
+              ${CUTE_ART.pastelNotebook}
+            </div>
+          </div>
+        `
+      },
+
+      // 8: Escena 6 (Parte 2) - Errores frecuentes y cómo evitarlos
+      {
+        label: "8. Errores frecuentes",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col justify-between gap-3">
+            ${heroDesignBlock("Errores frecuentes y cómo evitarlos", "", true)}
+
+            <table class="w-full text-left border-collapse doodle-card bg-white overflow-hidden my-auto">
+              <thead>
+                <tr class="bg-[#f7b8c8] text-[#1e1e24] text-base sm:text-lg font-display">
+                  <th class="py-2.5 px-4 border-b-2 border-[#1e1e24]">Error frecuente</th>
+                  <th class="py-2.5 px-4 border-b-2 border-[#1e1e24]">Cómo evitarlo</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y-2 divide-[#f0e8d5] text-base sm:text-lg">
+                <tr>
+                  <td class="py-2.5 px-4 font-bold text-[#e5865a]">1. Usar como altura un lado inclinado</td>
+                  <td class="py-2.5 px-4">La altura es siempre <strong>perpendicular (90°)</strong> a la base.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold text-[#e5865a]">2. Olvidar dividir entre 2 en el triángulo</td>
+                  <td class="py-2.5 px-4">Piensa siempre: <em>"el triángulo es la mitad del rectángulo"</em>.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold text-[#e5865a]">3. Sumar dos veces la parte encimada</td>
+                  <td class="py-2.5 px-4">Área cubierta = <strong>A + B − parte común</strong>.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold text-[#e5865a]">4. Creer que lado × 2 → área × 2</td>
+                  <td class="py-2.5 px-4">Las áreas crecen al cuadrado: lado × 2 → <strong>área × 4</strong>.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold text-[#e5865a]">5. Calcular la figura rara de frente</td>
+                  <td class="py-2.5 px-4">Prueba primero <strong>partir, mover o restar</strong> lo blanco.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="flex justify-end -mb-2">
+              ${CUTE_ART.cuteCrayonNote}
+            </div>
+          </div>
+        `
+      },
+
+      // 9: Ejercicio 1 - Enunciado (Un cuadrado, tres rectángulos iguales)
+      {
+        label: "9. Ejercicio 1: Enunciado",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 w-full bg-[#ffe58f] text-[#1e1e24] rounded-2xl px-4 py-3 border-2 border-[#1e1e24] flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="font-display text-lg sm:text-2xl font-bold">
+              EJERCICIO 1 · Un cuadrado, tres rectángulos iguales
+            </div>
+            <div class="text-sm sm:text-base font-bold bg-white px-3 py-0.5 rounded-full border-2 border-[#1e1e24]">
+              Rectángulos y partes | Nivel Básico
+            </div>
+          </div>
+
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-base sm:text-lg">
+            <div class="lg:col-span-6 flex flex-col gap-3">
+              <p class="leading-relaxed">
+                El cuadrado <strong>ABCD</strong> mostrado en la figura se dividió en <strong>3 rectángulos</strong> cuyas áreas son iguales.
+              </p>
+              <p class="font-bold text-lg sm:text-xl text-[#4a6fa5]">
+                Si la longitud del segmento AP es 4 cm, entonces el área del cuadrado en cm² es:
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 mt-1 font-bold">
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">A.</span> 81</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">B.</span> 100</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">C.</span> 121</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">D.</span> 144</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 doodle-card p-5 bg-white flex items-center justify-center">
+              ${renderTresRectangulosSVG(false)}
+            </div>
+          </div>
+        `
+      },
+
+      // 10: Ejercicio 1 - Solución
+      {
+        label: "10. Ejercicio 1: Solución",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto">
+            <div class="lg:col-span-5 doodle-card p-5 bg-white flex items-center justify-center">
+              ${renderTresRectangulosSVG(true)}
+            </div>
+
+            <div class="lg:col-span-7 doodle-card p-6 bg-white space-y-3 text-lg font-bold">
+              <p class="font-display text-xl text-[#1e3a5f]">• Cada rectángulo = 1/3 del cuadrado</p>
+              <p>• La franja izquierda ocupa toda la altura: su ancho es <strong>1/3 del lado</strong></p>
+              <p class="font-display text-xl text-[#d97724]">• AP = 4 &nbsp;→&nbsp; lado = 3 × 4 = 12 cm</p>
+              <div class="px-6 py-2.5 rounded-full bg-[#c9e29b]/70 border-2 border-[#1e1e24] text-center font-display text-2xl text-[#2d8a56]">
+                Área = 12 × 12 = 144 cm² &nbsp;→&nbsp; Respuesta: D. 144
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 11: Ejercicio 2 - Enunciado (Los segmentos paralelos BC y MN)
+      {
+        label: "11. Ejercicio 2: Enunciado",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 w-full bg-[#ffe58f] text-[#1e1e24] rounded-2xl px-4 py-3 border-2 border-[#1e1e24] flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="font-display text-lg sm:text-2xl font-bold">
+              EJERCICIO 2 · Los segmentos paralelos BC y MN
+            </div>
+            <div class="text-sm sm:text-base font-bold bg-white px-3 py-0.5 rounded-full border-2 border-[#1e1e24]">
+              Triángulo = mitad | Nivel Básico
+            </div>
+          </div>
+
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-base sm:text-lg">
+            <div class="lg:col-span-6 flex flex-col gap-3">
+              <p class="leading-relaxed">
+                En el cuadrado <strong>ABCD</strong> de la figura, los segmentos <strong>BC y MN</strong> son paralelos.
+              </p>
+              <p class="font-bold text-lg sm:text-xl text-[#4a6fa5]">
+                El área de la región sombreada de la figura con respecto al área total representa el:
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 mt-1 font-bold">
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">A.</span> 30%</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">B.</span> 40%</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">C.</span> 50%</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">D.</span> 60%</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 doodle-card p-5 bg-white flex items-center justify-center">
+              ${renderParalelosMNSVG(false)}
+            </div>
+          </div>
+        `
+      },
+
+      // 12: Ejercicio 2 - Solución
+      {
+        label: "12. Ejercicio 2: Solución",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto">
+            <div class="lg:col-span-5 doodle-card p-5 bg-white flex items-center justify-center">
+              ${renderParalelosMNSVG(true)}
+            </div>
+
+            <div class="lg:col-span-7 doodle-card p-6 bg-white space-y-3 text-lg font-bold">
+              <p>• <strong>Franja de arriba:</strong> los dos triángulos azules tienen la altura de la franja y sus bases suman todo el ancho → son la <strong>mitad de arriba</strong>.</p>
+              <p>• <strong>Franja de abajo:</strong> el triángulo durazno tiene la misma base y altura que la franja → es la <strong>mitad de abajo</strong>.</p>
+              <div class="px-6 py-2.5 rounded-full bg-[#c9e29b]/70 border-2 border-[#1e1e24] text-center font-display text-2xl text-[#2d8a56]">
+                Mitad + mitad = 50% &nbsp;→&nbsp; Respuesta: C. 50%
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 13: Ejercicio 3 - Enunciado (La región EBFX)
+      {
+        label: "13. Ejercicio 3: Enunciado",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 w-full bg-[#ffe58f] text-[#1e1e24] rounded-2xl px-4 py-3 border-2 border-[#1e1e24] flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="font-display text-lg sm:text-2xl font-bold">
+              EJERCICIO 3 · La región EBFX
+            </div>
+            <div class="text-sm sm:text-base font-bold bg-white px-3 py-0.5 rounded-full border-2 border-[#1e1e24]">
+              Partir en triángulos | Nivel Intermedio
+            </div>
+          </div>
+
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-base sm:text-lg">
+            <div class="lg:col-span-6 flex flex-col gap-3">
+              <p class="leading-relaxed">
+                En el cuadrado <strong>ABCD</strong> con centro en <strong>X</strong>, de área igual a <strong>64 cm²</strong>, se tiene el punto <strong>E</strong> que está a <strong>1/4</strong> de la distancia de A a B, y <strong>F</strong> está a <strong>1/4</strong> de la distancia de B a C.
+              </p>
+              <p class="font-bold text-lg sm:text-xl text-[#4a6fa5]">
+                El área de la región sombreada es:
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 mt-1 font-bold">
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">A.</span> 22</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">B.</span> 20</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">C.</span> 16</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">D.</span> 24</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 doodle-card p-5 bg-white flex items-center justify-center">
+              ${renderRegionEBFXSVG(false)}
+            </div>
+          </div>
+        `
+      },
+
+      // 14: Ejercicio 3 - Solución
+      {
+        label: "14. Ejercicio 3: Solución",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto">
+            <div class="lg:col-span-5 doodle-card p-5 bg-white flex items-center justify-center">
+              ${renderRegionEBFXSVG(true)}
+            </div>
+
+            <div class="lg:col-span-7 doodle-card p-6 bg-white space-y-2.5 text-lg font-bold">
+              <p>• Área 64 → <strong>lado = 8</strong> &nbsp;·&nbsp; AE = 2, <strong>EB = 6</strong> y <strong>BF = 2</strong></p>
+              <p>• Partimos por <strong>XB</strong> en dos triángulos; el centro X está a <strong>altura 4</strong> de cada lado:</p>
+              <p class="font-display text-xl text-[#1e3a5f]">• Triángulo EBX = 6 × 4 / 2 = 12</p>
+              <p class="font-display text-xl text-[#d97724]">• Triángulo BFX = 2 × 4 / 2 = 4</p>
+              <div class="px-6 py-2.5 rounded-full bg-[#c9e29b]/70 border-2 border-[#1e1e24] text-center font-display text-2xl text-[#2d8a56]">
+                Total = 12 + 4 = 16 cm² &nbsp;→&nbsp; Respuesta: C. 16
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 15: Ejercicio 4 - Enunciado (Dos cuadrados que se traslapan)
+      {
+        label: "15. Ejercicio 4: Enunciado",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 w-full bg-[#ffe58f] text-[#1e1e24] rounded-2xl px-4 py-3 border-2 border-[#1e1e24] flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="font-display text-lg sm:text-2xl font-bold">
+              EJERCICIO 4 · Dos cuadrados que se traslapan
+            </div>
+            <div class="text-sm sm:text-base font-bold bg-white px-3 py-0.5 rounded-full border-2 border-[#1e1e24]">
+              Resta de áreas | Nivel Intermedio
+            </div>
+          </div>
+
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-base sm:text-lg">
+            <div class="lg:col-span-6 flex flex-col gap-3">
+              <p class="leading-relaxed">
+                Dos cuadrados de lados <strong>6 y 4 unidades</strong>, respectivamente, se traslapan como lo muestra la figura.
+              </p>
+              <p class="font-bold text-lg sm:text-xl text-[#4a6fa5]">
+                La diferencia entre las áreas que no se traslapan es:
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 mt-1 font-bold">
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">A.</span> 20</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">B.</span> 26</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">C.</span> 30</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">D.</span> 16√2</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 doodle-card p-5 bg-white flex items-center justify-center">
+              ${renderTraslapeCuadradosSVG(false)}
+            </div>
+          </div>
+        `
+      },
+
+      // 16: Ejercicio 4 - Solución
+      {
+        label: "16. Ejercicio 4: Solución",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto">
+            <div class="lg:col-span-6 doodle-card p-5 bg-white flex items-center justify-center">
+              ${renderTraslapeCuadradosSVG(true)}
+            </div>
+
+            <div class="lg:col-span-6 doodle-card p-6 bg-white space-y-3 text-lg font-bold">
+              <p class="text-[#6d28d9]">• Llamemos <strong>X</strong> a la parte común (morada)</p>
+              <p>• Sin traslapar: <strong>(36 − X)</strong> y <strong>(16 − X)</strong></p>
+              <p class="font-display text-xl text-[#1e3a5f]">(36 − X) − (16 − X) = 36 − 16</p>
+              <p class="font-display text-lg text-[#d97724]">¡La parte común X se cancela!</p>
+              <div class="px-6 py-2.5 rounded-full bg-[#c9e29b]/70 border-2 border-[#1e1e24] text-center font-display text-2xl text-[#2d8a56]">
+                Diferencia = 20 &nbsp;→&nbsp; Respuesta: A. 20
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 17: Ejercicio 5 - Enunciado (Dos cuadrados superpuestos)
+      {
+        label: "17. Ejercicio 5: Enunciado",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 w-full bg-[#ffe58f] text-[#1e1e24] rounded-2xl px-4 py-3 border-2 border-[#1e1e24] flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="font-display text-lg sm:text-2xl font-bold">
+              EJERCICIO 5 · Dos cuadrados superpuestos
+            </div>
+            <div class="text-sm sm:text-base font-bold bg-white px-3 py-0.5 rounded-full border-2 border-[#1e1e24]">
+              Suma menos lo repetido | Nivel Intermedio
+            </div>
+          </div>
+
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-base sm:text-lg">
+            <div class="lg:col-span-6 flex flex-col gap-3">
+              <p class="leading-relaxed">
+                En la figura se muestran los cuadrados <strong>ABCD y EFGH</strong> superpuestos. La longitud de los lados de ambos cuadrados es <strong>2 cm</strong>, y el vértice <strong>E</strong> coincide con el punto en el que se cruzan las dos diagonales del cuadrado ABCD.
+              </p>
+              <p class="font-bold text-lg sm:text-xl text-[#4a6fa5]">
+                El área, en cm², de la región del plano cubierta por estos dos cuadrados (área sombreada) es:
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 mt-1 font-bold">
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">A.</span> 6,5</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">B.</span> 7</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">C.</span> 4√2</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">D.</span> 5√2</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 doodle-card p-4 bg-white flex items-center justify-center">
+              ${renderSuperpuestosSVG(false)}
+            </div>
+          </div>
+        `
+      },
+
+      // 18: Ejercicio 5 - Solución
+      {
+        label: "18. Ejercicio 5: Solución",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto">
+            <div class="lg:col-span-5 doodle-card p-4 bg-white flex items-center justify-center">
+              ${renderSuperpuestosSVG(true)}
+            </div>
+
+            <div class="lg:col-span-7 doodle-card p-6 bg-white space-y-3 text-lg font-bold">
+              <p>• Cada cuadrado mide <strong>2 × 2 = 4 cm²</strong></p>
+              <p class="text-[#6d28d9]">• La parte común (morada) es el <strong>triángulo DEC</strong>, porque sus lados siguen las diagonales:</p>
+              <p class="font-display text-xl text-[#1e3a5f]">parte común = ¼ del cuadrado ABCD = 1 cm²</p>
+              <div class="px-6 py-2.5 rounded-full bg-[#c9e29b]/70 border-2 border-[#1e1e24] text-center font-display text-2xl text-[#2d8a56]">
+                Cubierta = 4 + 4 − 1 = 7 cm² &nbsp;→&nbsp; Respuesta: B. 7
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 19: Ejercicio 6 - Enunciado (Cuadrilátero contra triángulo)
+      {
+        label: "19. Ejercicio 6: Enunciado",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 w-full bg-[#ffe58f] text-[#1e1e24] rounded-2xl px-4 py-3 border-2 border-[#1e1e24] flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="font-display text-lg sm:text-2xl font-bold">
+              EJERCICIO 6 · Cuadrilátero contra triángulo
+            </div>
+            <div class="text-sm sm:text-base font-bold bg-white px-3 py-0.5 rounded-full border-2 border-[#1e1e24]">
+              Restar lo común | Nivel Avanzado
+            </div>
+          </div>
+
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-base sm:text-lg">
+            <div class="lg:col-span-6 flex flex-col gap-3">
+              <p class="leading-relaxed">
+                En un cuadrado <strong>ABCD</strong> de lado <strong>una unidad</strong> se traza el segmento <strong>AC</strong> y se une el vértice <strong>B</strong> con el punto medio <strong>M</strong> del lado DC, como muestra la figura. <strong>P</strong> es el punto donde se cruzan AC y BM.
+              </p>
+              <p class="font-bold text-lg sm:text-xl text-[#4a6fa5]">
+                La diferencia entre el área del cuadrilátero APMD y el área del triángulo PBC, en unidades cuadradas, es:
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 mt-1 font-bold">
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">A.</span> 1/2</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">B.</span> 1/3</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">C.</span> 1/4</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">D.</span> 1/5</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 doodle-card p-5 bg-white flex items-center justify-center">
+              ${renderCuadrilateroContraTrianguloSVG(false)}
+            </div>
+          </div>
+        `
+      },
+
+      // 20: Ejercicio 6 - Solución
+      {
+        label: "20. Ejercicio 6: Solución",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto">
+            <div class="lg:col-span-5 doodle-card p-5 bg-white flex items-center justify-center">
+              ${renderCuadrilateroContraTrianguloSVG(true)}
+            </div>
+
+            <div class="lg:col-span-7 doodle-card p-6 bg-white space-y-2.5 text-lg font-bold">
+              <p class="text-[#6d28d9]">• Sumamos el mismo pedazo <strong>PMC (morado)</strong> a las dos figuras:</p>
+              <p class="font-display text-xl text-[#1e3a5f]">APMD + PMC = triángulo ACD = 1/2</p>
+              <p class="font-display text-xl text-[#d97724]">PBC + PMC = triángulo BMC = (1/2 × 1) ÷ 2 = 1/4</p>
+              <p class="text-slate-600 text-base">Al restar, PMC se cancela sin necesidad de hallar P:</p>
+              <div class="px-6 py-2.5 rounded-full bg-[#c9e29b]/70 border-2 border-[#1e1e24] text-center font-display text-2xl text-[#2d8a56]">
+                APMD − PBC = 1/2 − 1/4 = 1/4 &nbsp;→&nbsp; Respuesta: C
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 21: Ejercicio 7 - Enunciado (Dos cuartos de circunferencia)
+      {
+        label: "21. Ejercicio 7: Enunciado",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 w-full bg-[#ffe58f] text-[#1e1e24] rounded-2xl px-4 py-3 border-2 border-[#1e1e24] flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="font-display text-lg sm:text-2xl font-bold">
+              EJERCICIO 7 · Dos cuartos de circunferencia
+            </div>
+            <div class="text-sm sm:text-base font-bold bg-white px-3 py-0.5 rounded-full border-2 border-[#1e1e24]">
+              Áreas curvas | Nivel Avanzado
+            </div>
+          </div>
+
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-base sm:text-lg">
+            <div class="lg:col-span-6 flex flex-col gap-3">
+              <p class="leading-relaxed">
+                El cuadrado <strong>ABCD</strong> de la figura tiene inscritos dos cuartos de circunferencia con centros en <strong>A y C</strong>.
+              </p>
+              <p class="font-bold text-lg sm:text-xl text-[#4a6fa5]">
+                Si el lado del cuadrado mide 2 cm, el área de la región sombreada en cm² es:
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 mt-1 font-bold">
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">A.</span> 32π − 64</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">B.</span> π − 2</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">C.</span> 2π − 4</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">D.</span> 6π − 12</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 doodle-card p-5 bg-white flex items-center justify-center">
+              ${renderLenteCuartosSVG(false)}
+            </div>
+          </div>
+        `
+      },
+
+      // 22: Ejercicio 7 - Solución
+      {
+        label: "22. Ejercicio 7: Solución",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto">
+            <div class="lg:col-span-5 doodle-card p-5 bg-white flex items-center justify-center">
+              ${renderLenteCuartosSVG(true)}
+            </div>
+
+            <div class="lg:col-span-7 doodle-card p-6 bg-white space-y-3 text-lg font-bold">
+              <p class="font-display text-xl text-[#d97724]">• Cuarto de círculo con centro A: &nbsp;π · 2² / 4 = π</p>
+              <p>• Le quitamos el triángulo ABD: &nbsp;<strong>2 × 2 / 2 = 2</strong></p>
+              <p class="font-display text-xl text-[#1e3a5f]">• Queda media lente = π − 2</p>
+              <div class="px-6 py-2.5 rounded-full bg-[#c9e29b]/70 border-2 border-[#1e1e24] text-center font-display text-2xl text-[#2d8a56]">
+                Lente completa = 2 × (π − 2) = 2π − 4 &nbsp;(Respuesta: C)
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 23: Refuerzo 8 - Enunciado (Dos triángulos equiláteros en un rectángulo)
+      {
+        label: "23. Refuerzo 8: Enunciado",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 w-full bg-[#fca378] text-[#1e1e24] rounded-2xl px-4 py-3 border-2 border-[#1e1e24] flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="font-display text-lg sm:text-2xl font-bold">
+              REFUERZO 8 · Dos triángulos equiláteros en un rectángulo
+            </div>
+            <div class="text-sm sm:text-base font-bold bg-white px-3 py-0.5 rounded-full border-2 border-[#1e1e24]">
+              Rombo y diagonales | Nivel Básico
+            </div>
+          </div>
+
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-base sm:text-lg">
+            <div class="lg:col-span-6 flex flex-col gap-3">
+              <p class="leading-relaxed">
+                En la figura, los triángulos <strong>ABC y DEF</strong> son equiláteros y se encuentran dentro de un rectángulo; <strong>C</strong> es el punto medio de EF, mientras que <strong>D</strong> es el punto medio de AB.
+              </p>
+              <p class="font-bold text-lg sm:text-xl text-[#4a6fa5]">
+                La razón entre el área de la región sombreada y el área del rectángulo es:
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 mt-1 font-bold">
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">A.</span> 1/5</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">B.</span> 1/4</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">C.</span> 2/5</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">D.</span> 1/3</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 doodle-card p-4 bg-white flex items-center justify-center">
+              ${renderRomboEquilaterosSVG(false)}
+            </div>
+          </div>
+        `
+      },
+
+      // 24: Refuerzo 8 - Solución
+      {
+        label: "24. Refuerzo 8: Solución",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto">
+            <div class="lg:col-span-5 doodle-card p-4 bg-white flex items-center justify-center">
+              ${renderRomboEquilaterosSVG(true)}
+            </div>
+
+            <div class="lg:col-span-7 doodle-card p-6 bg-white space-y-3 text-lg font-bold">
+              <p>• La región sombreada es un <strong>rombo</strong>: sus diagonales son la altura <strong>h</strong> del rectángulo y la <strong>mitad del ancho</strong>.</p>
+              <p class="font-display text-xl text-[#d97724]">• Si el ancho es 2: &nbsp;Rombo = (h × 1) ÷ 2 = h / 2</p>
+              <p class="font-display text-xl text-[#1e3a5f]">• Rectángulo = 2 × h</p>
+              <div class="px-6 py-2.5 rounded-full bg-[#c9e29b]/70 border-2 border-[#1e1e24] text-center font-display text-2xl text-[#2d8a56]">
+                Razón = (h / 2) ÷ (2h) = 1/4 &nbsp;→&nbsp; Respuesta: B. 1/4
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 25: Refuerzo 9 - Enunciado (La vaca y la cuerda)
+      {
+        label: "25. Refuerzo 9: Enunciado",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 w-full bg-[#fca378] text-[#1e1e24] rounded-2xl px-4 py-3 border-2 border-[#1e1e24] flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="font-display text-lg sm:text-2xl font-bold">
+              REFUERZO 9 · La vaca y la cuerda
+            </div>
+            <div class="text-sm sm:text-base font-bold bg-white px-3 py-0.5 rounded-full border-2 border-[#1e1e24]">
+              Escala de áreas | Nivel Intermedio
+            </div>
+          </div>
+
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center text-base sm:text-lg">
+            <div class="lg:col-span-7 flex flex-col gap-2.5">
+              <p class="leading-relaxed">
+                En una granja hay una vaca amarrada a un palo con una cuerda que le permite comer el pasto que está a <strong>2 metros</strong> de distancia del palo. La vaca demora en promedio <strong>8 horas</strong> en comerse el pasto que está a su alcance. Si la vaca hubiese tenido una cuerda que le permitiera alejarse <strong>1 metro más</strong> del palo y comiera al mismo ritmo,
+              </p>
+              <p class="font-bold text-lg sm:text-xl text-[#4a6fa5]">
+                el tiempo en horas que tardaría en comerse el pasto a su alcance es:
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 mt-1 font-bold">
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">A.</span> 9</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">B.</span> 18</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">C.</span> 10</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">D.</span> 12</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 doodle-card p-4 bg-white flex items-center justify-center">
+              ${renderVacaCuerdaSVG(false)}
+            </div>
+          </div>
+        `
+      },
+
+      // 26: Refuerzo 9 - Solución
+      {
+        label: "26. Refuerzo 9: Solución",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto">
+            <div class="lg:col-span-5 doodle-card p-4 bg-white flex items-center justify-center">
+              ${renderVacaCuerdaSVG(true)}
+            </div>
+
+            <div class="lg:col-span-7 doodle-card p-6 bg-white space-y-3 text-lg font-bold">
+              <p class="font-display text-xl text-[#1e3a5f]">1. El radio pasa de 2 m a 3 m: &nbsp;se multiplica × 3/2</p>
+              <p class="font-display text-xl text-[#d97724]">2. El área de pasto crece al cuadrado: &nbsp;× (3/2)² = 9/4</p>
+              <p class="text-slate-600 text-base">(con fórmulas: de 4π pasa a 9π)</p>
+              <div class="px-6 py-2.5 rounded-full bg-[#c9e29b]/70 border-2 border-[#1e1e24] text-center font-display text-2xl text-[#2d8a56]">
+                Tiempo = 8 × 9/4 = 18 horas &nbsp;→&nbsp; Respuesta: B. 18
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 27: Refuerzo 10 - Enunciado (La flor de semicírculos)
+      {
+        label: "27. Refuerzo 10: Enunciado",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 w-full bg-[#fca378] text-[#1e1e24] rounded-2xl px-4 py-3 border-2 border-[#1e1e24] flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="font-display text-lg sm:text-2xl font-bold">
+              REFUERZO 10 · La flor de semicírculos
+            </div>
+            <div class="text-sm sm:text-base font-bold bg-white px-3 py-0.5 rounded-full border-2 border-[#1e1e24]">
+              Áreas curvas | Nivel Avanzado
+            </div>
+          </div>
+
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-base sm:text-lg">
+            <div class="lg:col-span-6 flex flex-col gap-3">
+              <p class="leading-relaxed">
+                Dentro de un cuadrado de lado <strong>1 unidad</strong> de longitud y tomando cada lado como diámetro, se construyen semicírculos.
+              </p>
+              <p class="font-bold text-lg sm:text-xl text-[#4a6fa5]">
+                El área de la flor obtenida, en unidades de área, es:
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 mt-1 font-bold">
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">A.</span> π/4</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">B.</span> π/8</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">C.</span> π/2 − 1</div>
+                <div class="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#1e1e24]"><span class="text-[#e5865a] mr-2">D.</span> π − 1</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 doodle-card p-4 bg-white flex items-center justify-center">
+              ${renderFlorSemicirculosSVG(false)}
+            </div>
+          </div>
+        `
+      },
+
+      // 28: Refuerzo 10 - Solución
+      {
+        label: "28. Refuerzo 10: Solución",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto">
+            <div class="lg:col-span-5 doodle-card p-4 bg-white flex items-center justify-center">
+              ${renderFlorSemicirculosSVG(true)}
+            </div>
+
+            <div class="lg:col-span-7 doodle-card p-6 bg-white space-y-3 text-lg font-bold">
+              <p class="font-display text-xl text-[#1e3a5f]">• 4 semicírculos de radio 1/2: &nbsp;4 × [π · (1/2)² / 2] = <span class="text-[#d97724]">π/2</span></p>
+              <p>• Juntos cubren <strong>todo el cuadrado una vez</strong> (área 1) y los <strong>pétalos dos veces</strong>:</p>
+              <p class="font-display text-xl text-[#1e3a5f]">π/2 = 1 + pétalos</p>
+              <div class="px-6 py-2.5 rounded-full bg-[#c9e29b]/70 border-2 border-[#1e1e24] text-center font-display text-2xl text-[#2d8a56]">
+                pétalos = π/2 − 1 &nbsp;→&nbsp; Respuesta: C. π/2 − 1
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // 29: Escena 7 - Cierre: Resumen y Reto
+      {
+        label: "29. Cierre: Resumen y Reto",
+        render: () => `
+          ${PASTEL_BLOBS}
+          <div class="relative z-10 flex-1 flex flex-col justify-between gap-5">
+            ${heroDesignBlock("Áreas de cualquier figura: resumen y reto", "", true)}
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
+              <div class="lg:col-span-5 doodle-card p-5 bg-white space-y-2.5">
+                <p class="text-sm uppercase font-bold text-[#4a6fa5]">Cuatro estrategias clave</p>
+                <div class="p-2.5 rounded-2xl bg-[#fff5f7] border-2 border-[#1e1e24] font-display text-lg font-bold">
+                  1. PARTIR en triángulos o rectángulos
+                </div>
+                <div class="p-2.5 rounded-2xl bg-[#f4faed] border-2 border-[#1e1e24] font-display text-lg font-bold">
+                  2. MOVER pedazos para completar
+                </div>
+                <div class="p-2.5 rounded-2xl bg-[#fffbeb] border-2 border-[#1e1e24] font-display text-lg font-bold">
+                  3. RESTAR lo blanco (o la parte común)
+                </div>
+                <div class="p-2.5 rounded-2xl bg-[#eef7ff] border-2 border-[#1e1e24] font-display text-lg font-bold">
+                  4. COMPARAR partes (y escala al cuadrado)
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 kawaii-dashed-box p-6 sm:p-8">
+                <div class="inline-block px-3.5 py-1 rounded-full bg-[#f7b8c8] text-[#1e1e24] border-2 border-[#1e1e24] font-bold text-sm mb-3">
+                  RETO FINAL
+                </div>
+                <p class="font-bold text-xl sm:text-2xl leading-relaxed text-[#1e1e24]">
+                  En un cuadrado de lado 10 se dibuja un triángulo cuya base es un lado y cuyo vértice está en cualquier punto del lado opuesto. ¿Qué área queda sin sombrear?
+                </p>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-end -mb-2">
+              ${CUTE_ART.cuteCrayonNote}
+              ${CUTE_ART.pastelNotebook}
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    let currentSlide = 0;
+
+    const slideContainer = document.getElementById("slideContainer");
+    const slideCounter = document.getElementById("slideCounter");
+    const slideJump = document.getElementById("slideJump");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const touchZone = document.getElementById("touchZone");
+
+    // Poblar selector desplegable
+    slides.forEach((s, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = s.label;
+      slideJump.appendChild(opt);
+    });
+
+    function renderSlide(index) {
+      try {
+        currentSlide = Math.max(0, Math.min(index, slides.length - 1));
+        slideContainer.classList.remove("slide-enter");
+        void slideContainer.offsetWidth;
+        slideContainer.innerHTML = slides[currentSlide].render();
+        slideContainer.classList.add("slide-enter");
+
+        slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+        slideJump.value = currentSlide;
+
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === slides.length - 1;
+        prevBtn.classList.toggle("opacity-45", currentSlide === 0);
+        nextBtn.classList.toggle("opacity-45", currentSlide === slides.length - 1);
+      } catch (err) {
+        slideContainer.innerHTML = `
+          <div class="p-6 text-center text-[#e55b52] font-bold">
+            Error al cargar la diapositiva.
+          </div>
+        `;
+      }
+    }
+
+    prevBtn.addEventListener("click", () => renderSlide(currentSlide - 1));
+    nextBtn.addEventListener("click", () => renderSlide(currentSlide + 1));
+    slideJump.addEventListener("change", (e) => renderSlide(Number(e.target.value)));
+
+    // Soporte de teclado
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "PageDown") {
+        renderSlide(currentSlide + 1);
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        renderSlide(currentSlide - 1);
+      }
+    });
+
+    // Soporte táctil por deslizamiento horizontal
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    touchZone.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    touchZone.addEventListener("touchend", (e) => {
+      if (e.changedTouches.length === 1) {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          if (dx < 0) renderSlide(currentSlide + 1);
+          else renderSlide(currentSlide - 1);
+        }
+      }
+    }, { passive: true });
+
+    // Escalado automático para mantener siempre una relación exacta 16:9 (1280 x 720)
+    const STAGE_WIDTH = 1280;
+    const STAGE_HEIGHT = 720;
+    const stageViewport = document.getElementById("stageViewport");
+    const recordModeBtn = document.getElementById("recordModeBtn");
+    const exitRecordBtn = document.getElementById("exitRecordBtn");
+
+    function fitStage16x9() {
+      const style = window.getComputedStyle(touchZone);
+      const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+      const padY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      const availW = Math.max(240, touchZone.clientWidth - padX);
+      const availH = Math.max(135, touchZone.clientHeight - padY);
+
+      const scale = Math.min(availW / STAGE_WIDTH, availH / STAGE_HEIGHT);
+      stageViewport.style.width = `${Math.round(STAGE_WIDTH * scale)}px`;
+      stageViewport.style.height = `${Math.round(STAGE_HEIGHT * scale)}px`;
+      slideContainer.style.transform = `scale(${scale})`;
+    }
+
+    function setRecordingMode(active) {
+      document.body.classList.toggle("recording-mode", active);
+      exitRecordBtn.classList.toggle("hidden", !active);
+      requestAnimationFrame(fitStage16x9);
+    }
+
+    recordModeBtn.addEventListener("click", () => {
+      setRecordingMode(true);
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    });
+
+    exitRecordBtn.addEventListener("click", () => {
+      setRecordingMode(false);
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && document.body.classList.contains("recording-mode")) {
+        setRecordingMode(false);
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && document.body.classList.contains("recording-mode")) {
+        setRecordingMode(false);
+      }
+      fitStage16x9();
+    });
+
+    window.addEventListener("resize", fitStage16x9);
+    if (window.ResizeObserver) {
+      new ResizeObserver(fitStage16x9).observe(touchZone);
+    }
+
+    // Inicializar primera diapositiva y ajustar proporción 16:9
+    renderSlide(0);
+    fitStage16x9();
+  </script>
+</body>
+</html>
